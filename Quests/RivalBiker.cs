@@ -41,8 +41,80 @@ namespace BetterSpecialCustomers.Quests
             }
         }
 
-        // Below this rank they fight with knives, from it with guns (the same rule as the informant).
+        // ---- Gang size and weapons (they scale with the player's rank) ----
+
+        // Guns turn up from Hustler III (the same rule as the informant), a second gun from Enforcer, shotguns from Block Boss.
         private static readonly FullRank GunRank = new FullRank(Rank.Hustler, 3);
+        private static readonly FullRank SecondGunRank = new FullRank(Rank.Enforcer, 1);
+        private static readonly FullRank ShotgunRank = new FullRank(Rank.BlockBoss, 1);
+
+        // No weapon: he fights with his fists.
+        public const string Fists = "";
+
+        // How far the player is from Street Rat (0) to Kingpin (1).
+        private static float RankProgress()
+        {
+            if (!LevelManager.Exists) return 0f;
+            return Mathf.Clamp01(LevelManager.CurrentRank.GetRankIndex() / (float)((int)Rank.Kingpin * 5));
+        }
+
+        // How many rivals turn up: 3 to 6. Low ranks usually get small gangs and high ranks big ones, but every size
+        // can happen at any rank. Chances for 3/4/5/6 go from 40/30/20/10% at Street Rat to 10/20/30/40% at Kingpin.
+        public static int PickGangSize()
+        {
+            float progress = RankProgress();
+            float[] atLowest = { 4f, 3f, 2f, 1f };
+            float[] atHighest = { 1f, 2f, 3f, 4f };
+
+            var weights = new float[4];
+            float total = 0f;
+            for (int i = 0; i < 4; i++)
+            {
+                weights[i] = Mathf.Lerp(atLowest[i], atHighest[i], progress);
+                total += weights[i];
+            }
+
+            float roll = UnityEngine.Random.value * total;
+            for (int i = 0; i < 4; i++)
+            {
+                roll -= weights[i];
+                if (roll <= 0f) return 3 + i;
+            }
+            return 6;
+        }
+
+        // A mixed set of weapons for a gang: mostly fists, broken bottles and knives. From Hustler III one of them
+        // may have a gun, from Enforcer up to two, and from Block Boss a gun can be a shotgun. Guns get more likely
+        // the higher the player's rank.
+        public static string[] PickWeapons(int count)
+        {
+            var rank = LevelManager.Exists ? LevelManager.CurrentRank : new FullRank(Rank.StreetRat, 1);
+            int maxGuns = rank < GunRank ? 0 : rank < SecondGunRank ? 1 : 2;
+            float gunChance = Mathf.Lerp(0.25f, 0.5f, RankProgress());
+            bool shotguns = rank >= ShotgunRank;
+
+            var weapons = new string[count];
+            int guns = 0;
+            for (int i = 0; i < count; i++)
+            {
+                if (guns < maxGuns && UnityEngine.Random.value < gunChance)
+                {
+                    guns++;
+                    if (shotguns && UnityEngine.Random.value < 0.25f) weapons[i] = Weapon.PumpShotgun;
+                    else weapons[i] = UnityEngine.Random.value < 0.7f ? Weapon.M1911 : Weapon.Revolver;
+                }
+                else
+                {
+                    float melee = UnityEngine.Random.value;
+                    weapons[i] = melee < 0.3f ? Fists : melee < 0.55f ? Weapon.BrokenBottle : Weapon.Knife;
+                }
+            }
+            return weapons;
+        }
+
+        // A short name for a weapon path, for the log ("Knife", "M1911", "fists").
+        public static string WeaponName(string weapon) =>
+            string.IsNullOrEmpty(weapon) ? "fists" : weapon.Substring(weapon.LastIndexOf('/') + 1);
 
         // Rival names. Different from the informant's, so a rival never shares his name.
         private static readonly string[] FirstNames =
@@ -79,8 +151,8 @@ namespace BetterSpecialCustomers.Quests
             Melon<Core>.Logger.Msg($"[quest] rival biker '{NpcId}' was created");
         }
 
-        // Brings him into the world at a position: alive, named, dressed and armed.
-        public void Deploy(Vector3 position, string name)
+        // Brings him into the world at a position: alive, named, dressed and armed (weapon: see PickWeapons).
+        public void Deploy(Vector3 position, string name, string weapon)
         {
             QuestNpcUtil.Revive(this);   // back to full health, and killable
             QuestNpcUtil.ApplyName(this, name);
@@ -89,16 +161,16 @@ namespace BetterSpecialCustomers.Quests
             Aggressiveness = 1f;
             CombatBehaviour.GiveUpRange = 60f; // chase the player up to 60 metres before giving up
             CombatBehaviour.GiveUpTime = 60f;  // keep searching for a lost player for up to 60 seconds
-            CombatBehaviour.DefaultWeaponAssetPath =
-                LevelManager.Exists && LevelManager.CurrentRank >= GunRank ? Weapon.M1911 : Weapon.Knife;
+            CombatBehaviour.DefaultWeaponAssetPath = weapon; // Fists ("") clears any weapon from an earlier brawl
             FightBackWhenThreatened();
 
             Position = position;         // move him to the ambush point
-            if (ModConfig.DebugMode.Value) Melon<Core>.Logger.Msg($"[quest] rival '{NpcId}' is {name}");
+            if (ModConfig.DebugMode.Value) Melon<Core>.Logger.Msg($"[quest] rival '{NpcId}' is {name}, fighting with {WeaponName(weapon)}");
         }
 
         // Being aimed at, or hearing gunshots or explosions, makes him fight instead of running away or calling the
-        // police (the same game setting the informant uses, see InformantCombat.cs).
+        // police (the same game setting the informant uses, see InformantCombat.cs). Being hit is handled by
+        // QuestFighterResponsesPatch, so he fights back instead of cowering.
         private void FightBackWhenThreatened()
         {
             try

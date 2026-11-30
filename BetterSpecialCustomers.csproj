@@ -960,6 +960,7 @@
 		<Compile Include="Patches\PartyBusQuestChoicePatch.cs" />
 		<Compile Include="Patches\PartyInvitePatch.cs" />
 		<Compile Include="Patches\MaxBuyLimitPatch.cs" />
+		<Compile Include="Patches\QuestFighterResponsesPatch.cs" />
 		<Compile Include="Patches\RelationshipBuyQuantityPatch.cs" />
 		<Compile Include="Patches\RelationshipGainPatch.cs" />
 		<Compile Include="Patches\RelationshipLossPatch.cs" />

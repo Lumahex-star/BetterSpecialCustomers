@@ -87,6 +87,9 @@ namespace BetterSpecialCustomers.Quests
             if (ModConfig.DebugMode.Value) Melon<Core>.Logger.Msg($"[quest] the informant is armed with {weapon}");
         }
 
+        // Called by QuestFighterResponsesPatch when he's hit, instead of the game's civilian "cower or flee" reaction.
+        internal static void FightBack(Player attacker) => OnProvoked(attacker);
+
         // Any provocation: arm him, then go after whoever did it.
         private static void OnProvoked(Player attacker)
         {

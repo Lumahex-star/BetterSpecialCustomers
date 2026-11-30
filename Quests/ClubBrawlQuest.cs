@@ -161,7 +161,8 @@ namespace BetterSpecialCustomers.Quests
             return nearest;
         }
 
-        // Brings one rival to each ambush point, where they hang around until provoked.
+        // Brings the gang to the ambush points, where they hang around until provoked. The gang is 3 to 6 rivals
+        // (bigger at higher ranks) with a mix of weapons (see RivalBiker.PickGangSize and PickWeapons).
         private static void GatherRivals(CartelAmbushLocation spot, BrawlRun run)
         {
             if (RivalBiker.All.Count == 0)
@@ -170,15 +171,25 @@ namespace BetterSpecialCustomers.Quests
                 return;
             }
 
+            int count = Mathf.Min(RivalBiker.PickGangSize(), RivalBiker.All.Count); // never more rivals than we have
+            string[] weapons = RivalBiker.PickWeapons(count);
             var points = spot.AmbushPoints;
-            int count = Mathf.Min(points.Length, RivalBiker.All.Count); // never more rivals than we have
 
             _rivals.Clear();
             var takenNames = new HashSet<string>(); // so two rivals never share a name
             for (int i = 0; i < count; i++)
             {
+                // One rival per ambush point. If the gang is bigger than the spot has points, the extras stand
+                // close to one of the others (a random step away, so they don't stand inside each other).
+                Vector3 position = points != null && points.Length > 0 ? points[i % points.Length].position : spot.transform.position;
+                if (points == null || i >= points.Length)
+                {
+                    Vector2 step = UnityEngine.Random.insideUnitCircle.normalized * UnityEngine.Random.Range(1f, 2f);
+                    position += new Vector3(step.x, 0f, step.y);
+                }
+
                 var rival = RivalBiker.All[i];
-                rival.Deploy(points[i].position, RivalBiker.PickName(takenNames));
+                rival.Deploy(position, RivalBiker.PickName(takenNames), weapons[i]);
                 _rivals.Add(rival);
             }
 
