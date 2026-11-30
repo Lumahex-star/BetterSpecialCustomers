@@ -53,7 +53,7 @@ namespace BetterSpecialCustomers.Quests
     internal static class ClubBrawlTask
     {
         // How close the player has to get before the gang attacks (or the spot's own radius, if that's bigger).
-        private const float AggroDistance = 15f;
+        private const float AggroDistance = 30f; // about a street's length
 
         private static ClubBrawlQuestSave Save => ClubBrawlQuestSave.Instance;
 
@@ -174,10 +174,11 @@ namespace BetterSpecialCustomers.Quests
             int count = Mathf.Min(points.Length, RivalBiker.All.Count); // never more rivals than we have
 
             _rivals.Clear();
+            var takenNames = new HashSet<string>(); // so two rivals never share a name
             for (int i = 0; i < count; i++)
             {
                 var rival = RivalBiker.All[i];
-                rival.Deploy(points[i].position);
+                rival.Deploy(points[i].position, RivalBiker.PickName(takenNames));
                 _rivals.Add(rival);
             }
 

@@ -965,6 +965,7 @@
 		<Compile Include="Patches\RelationshipLossPatch.cs" />
 		<Compile Include="Patches\RelationshipPersistencePatches.cs" />
 		<Compile Include="Patches\RelationshipVisitPatches.cs" />
+		<Compile Include="Quests\BikerLook.cs" />
 		<Compile Include="Quests\BikersQuest.cs" />
 		<Compile Include="Quests\BusinessmenQuest.cs" />
 		<Compile Include="Quests\ClubBrawlQuest.cs" />

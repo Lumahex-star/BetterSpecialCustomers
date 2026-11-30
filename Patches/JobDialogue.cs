@@ -17,7 +17,8 @@ using Il2CppScheduleOne.NPCs;
 
 namespace BetterSpecialCustomers.Patches
 {
-    // Adds one group leader's two job options to the leader's dialogue menu: "ask for a job" and "report back".
+    // Adds one group leader's job options to the leader's dialogue menu: "ask for a job" and "report back".
+    // A leader can have a second job (AltJob); one of the two is picked per visit.
     // The leader (and its DialogueController) is a single object reused for every group, so the options are added
     // once and each one checks that the current leader is this group's before showing.
     internal sealed class JobDialogue
@@ -46,7 +47,7 @@ namespace BetterSpecialCustomers.Patches
             if (controller == null || !_added.Add(controller.GetInstanceID())) return;
 
             // The check is asked every time the menu opens, and the leader's ID changes with each group.
-            DialogueChoiceUtil.Add(controller, AskText, () => leader.ID == LeaderId && Job.CanAsk(), OnAsk);
+            DialogueChoiceUtil.Add(controller, AskText, () => leader.ID == LeaderId && CanAsk(), OnAsk); // CanAsk() checks both jobs
             DialogueChoiceUtil.Add(controller, HandInText, () => leader.ID == LeaderId && Job.IsReadyToHandIn(), OnHandIn);
 
             if (AltJob != null)
