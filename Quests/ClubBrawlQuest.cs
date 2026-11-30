@@ -53,7 +53,7 @@ namespace BetterSpecialCustomers.Quests
     internal static class ClubBrawlTask
     {
         // How close the player has to get before the gang attacks (or the spot's own radius, if that's bigger).
-        private const float AggroDistance = 30f; // about a street's length
+        private const float AggroDistance = 15f; // about a street's length
 
         private static ClubBrawlQuestSave Save => ClubBrawlQuestSave.Instance;
 

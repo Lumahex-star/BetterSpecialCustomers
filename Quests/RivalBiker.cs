@@ -46,7 +46,7 @@ namespace BetterSpecialCustomers.Quests
         // Guns turn up from Hustler III (the same rule as the informant), a second gun from Enforcer, shotguns from Block Boss.
         private static readonly FullRank GunRank = new FullRank(Rank.Hustler, 3);
         private static readonly FullRank SecondGunRank = new FullRank(Rank.Enforcer, 1);
-        private static readonly FullRank ShotgunRank = new FullRank(Rank.BlockBoss, 1);
+        private static readonly FullRank ShotgunRank = new FullRank(Rank.Enforcer, 1);
 
         // No weapon: he fights with his fists.
         public const string Fists = "";
