@@ -8,7 +8,7 @@ Changed: Diesel Rodd's informant in Loose Lips hides in a different building eac
 Fixed: Diesel Rodd's informant wasn't wearing his biker outfit. He now wears a biker jacket, leather jacket or open vest, with gloves, boots, a chain and more.
 New: Diesel Rodd's informant can have a chest or arm tattoo.
 New: Diesel Rodd's informant always fights back when provoked, with a knife, or an M1911 once you reach Hustler III.
-Changed: Diesel Rodd's informant no longer cowers or runs when he's hit. He fights back.
+Changed: Diesel Rodd's informant and the Club Brawl rivals no longer look scared, cower or run when they're hit. They get angry and fight back.
 New: Club Brawl, a second job from Diesel Rodd. A rival biker gang of 3 to 6 has gathered somewhere in town; take them all out. Bigger gangs are more likely at higher ranks.
 New: the Club Brawl rivals each have their own name and look, and a mix of weapons: fists, broken bottles and knives, with guns turning up from Hustler III.
 Changed: Diesel Rodd now offers either Loose Lips or Club Brawl on a visit, 50/50.
