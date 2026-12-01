@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using MelonLoader;
-using Il2CppGameKit.Utilities.Types;
 using BetterSpecialCustomers.QuestUtils.GenericUtils;
 
 
@@ -10,6 +9,7 @@ using ScheduleOne.Dialogue;
 using ScheduleOne.SpecialCustomers;
 using ScheduleOne.NPCs;
 #elif IL2CPP
+using Il2CppGameKit.Utilities.Types;
 using Il2CppScheduleOne.DevUtilities;
 using Il2CppScheduleOne.Dialogue;
 using Il2CppScheduleOne.SpecialCustomers;
