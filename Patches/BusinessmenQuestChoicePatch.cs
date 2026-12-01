@@ -1,5 +1,5 @@
 using HarmonyLib;
-using BetterSpecialCustomers.Quests;
+using BetterSpecialCustomers.QuestUtils.GenericUtils; // JobLines
 using BetterSpecialCustomers.Quests.Businessmen;
 
 #if MONO

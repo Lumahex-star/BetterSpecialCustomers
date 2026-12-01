@@ -102,7 +102,8 @@ namespace BetterSpecialCustomers.Quests.PartyBus
         {
             QuestIdPrefix = "partybus_word_quest",
             RewardLogLabel = "Chad's spread-the-word job",
-            CashReward = () => ModConfig.PartyBusCashReward.Value, // a moderate payment, plus energy drinks
+            CashReward = () => ModConfig.SpreadTheWordCashReward.Value, // a moderate payment, plus energy drinks
+            XpReward = () => ModConfig.SpreadTheWordXpReward.Value,
             GrantExtraReward = PartyTask.GiveSupplies,
             GetSave = () => PartyBusQuestSave.Instance?.Data,
             PickName = () => string.Empty,         // no target to name

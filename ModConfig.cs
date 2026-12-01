@@ -85,7 +85,7 @@ namespace BetterSpecialCustomers
             validator: new ValueRange<float>(0f, 5f));
 
         public static readonly MelonPreferences_Entry<int> LooseLipsCashReward = Quests.CreateEntry(
-            "LooseLipsCashReward", 5000, "Loose lips' cash reward.",
+            "LooseLipsCashReward", 5000, "Loose Lips cash reward",
             "Cash for Diesel Rodd's job, Loose Lips.",
             validator: new ValueRange<int>(0, 1000000));
 
@@ -95,34 +95,34 @@ namespace BetterSpecialCustomers
             validator: new ValueRange<int>(0, 100000));
 
         public static readonly MelonPreferences_Entry<int> ClubBrawlCashReward = Quests.CreateEntry(
-            "ClubBrawelCashReward", 7500, "Club Brawl's cash reward.",
-            "Cash for Diesel Rodd's job, ClubBrawl.",
+            "ClubBrawlCashReward", 7500, "Club Brawl cash reward",
+            "Cash for Diesel Rodd's job, Club Brawl.",
             validator: new ValueRange<int>(0, 1000000));
 
         public static readonly MelonPreferences_Entry<int> ClubBrawlXpReward = Quests.CreateEntry(
-            "LooseLipsXpReward", 200, "XP reward for Club Brawl",
+            "ClubBrawlXpReward", 200, "XP reward for Club Brawl",
             "XP for finishing Club Brawl.",
             validator: new ValueRange<int>(0, 100000));
 
 
-        public static readonly MelonPreferences_Entry<int> BusinessmenCashReward = Quests.CreateEntry(
-            "BusinessmenCashReward", 5000, "Businessmen's job cash reward",
+        public static readonly MelonPreferences_Entry<int> TheAuditCashReward = Quests.CreateEntry(
+            "TheAuditCashReward", 5000, "The Audit cash reward",
             "Cash for Johnny Smith's job, The Audit.",
             validator: new ValueRange<int>(0, 1000000));
 
-        public static readonly MelonPreferences_Entry<int> TheAudit = Quests.CreateEntry(
+        public static readonly MelonPreferences_Entry<int> TheAuditXpReward = Quests.CreateEntry(
             "TheAuditXpReward", 100, "XP reward for The Audit",
             "XP for finishing The Audit.",
             validator: new ValueRange<int>(0, 100000));
 
         public static readonly MelonPreferences_Entry<int> SpreadTheWordCashReward = Quests.CreateEntry(
-            "PartyBusCashReward", 2500, "Party Bus job cash reward",
+            "SpreadTheWordCashReward", 2500, "Spread the Word cash reward",
             "Cash for Chad Chaddington's job, Spread the Word (on top of the energy drinks).",
             validator: new ValueRange<int>(0, 1000000));
 
         public static readonly MelonPreferences_Entry<int> SpreadTheWordXpReward = Quests.CreateEntry(
-            "SpreadTheWordXpReward", 100, "XP reward for Spread The Word",
-            "XP for finishing Spread The Word.",
+            "SpreadTheWordXpReward", 100, "XP reward for Spread the Word",
+            "XP for finishing Spread the Word.",
             validator: new ValueRange<int>(0, 100000));
 
         public static readonly MelonPreferences_Entry<int> SpecialDeliveryXpReward = Quests.CreateEntry(

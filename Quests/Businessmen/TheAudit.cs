@@ -183,7 +183,8 @@ namespace BetterSpecialCustomers.Quests.Businessmen
         {
             QuestIdPrefix = "businessmen_audit_quest",
             RewardLogLabel = "Johnny's audit job",
-            CashReward = () => ModConfig.BusinessmenCashReward.Value,
+            CashReward = () => ModConfig.TheAuditCashReward.Value,
+            XpReward = () => ModConfig.TheAuditXpReward.Value,
             GetSave = () => BusinessmenQuestSave.Instance?.Data,
             PickName = Auditor.PickName,
             RefreshTarget = Auditor.Refresh,

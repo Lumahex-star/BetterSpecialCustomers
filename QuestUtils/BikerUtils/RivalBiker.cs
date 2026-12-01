@@ -47,7 +47,7 @@ namespace BetterSpecialCustomers.QuestUtils.BikerUtils
 
         // ---- Gang size and weapons (they scale with the player's rank) ----
 
-        // Guns turn up from Hustler III (the same rule as the informant), a second gun from Enforcer, shotguns from Block Boss.
+        // Guns turn up from Hustler III (the same rule as the informant); from Enforcer a second gun, and shotguns.
         private static readonly FullRank GunRank = new FullRank(Rank.Hustler, 3);
         private static readonly FullRank SecondGunRank = new FullRank(Rank.Enforcer, 1);
         private static readonly FullRank ShotgunRank = new FullRank(Rank.Enforcer, 1);
@@ -88,7 +88,7 @@ namespace BetterSpecialCustomers.QuestUtils.BikerUtils
         }
 
         // A mixed set of weapons for a gang: mostly fists, broken bottles and knives. From Hustler III one of them
-        // may have a gun, from Enforcer up to two, and from Block Boss a gun can be a shotgun. Guns get more likely
+        // may have a gun, and from Enforcer up to two, which can be shotguns. Guns get more likely
         // the higher the player's rank.
         public static string[] PickWeapons(int count)
         {

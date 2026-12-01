@@ -6,6 +6,16 @@ Make the Special Customer groups worth your time. They buy far more, they rememb
 
 ---
 
+## New in 1.2.0
+
+- **Club Brawl:** Diesel Rodd's second job. A rival biker gang has gathered somewhere in town; take them all out.
+- **Tougher bikers:** the informant fights back when provoked, and the bikers look angry, not scared, when hit.
+- **Better-dressed targets:** the informant and the auditor wear their proper outfits again, and every biker gets a random look.
+- **Loose Lips moves around:** the informant hides in a different building each time.
+- **Per-job rewards:** every job has its own XP setting, and each job's cash has its own setting.
+
+**Updating from 1.1.0:** finish any open job first. A job that's open when you update can't be picked up again. The reward settings were renamed after their jobs, so if you changed any, set them again.
+
 ## New in 1.1.0
 
 - **Krystal's Cosmic Caps:** the hippies' job now hands you a brick of an exclusive purple shroom. Deliver it, or keep it and face the hippies.
@@ -30,13 +40,14 @@ Every Special Customer group now has its own relationship with you, from 0 to 5,
 At the top rank and top relationship a group can buy up to **300 units**.
 
 ### Quests from the group leaders
-Open a leader's dialogue and ask for work. Each visit there is a **50% chance** they have a job (decided once per visit, and adjustable in the settings). Finishing a job pays its reward and adds **+0.5** to your relationship with the group. Each job can be done once per visit, and an unfinished job is dropped when the group leaves.
+Open a leader's dialogue and ask for work. Each visit there is a **50% chance** they have a job (decided once per visit, and adjustable in the settings). Finishing a job pays its reward and adds **+0.5** to your relationship with the group. Each job can be done once per visit, and an unfinished job is dropped when the group leaves. Diesel Rodd has two jobs: Loose Lips (75% of the time) and Club Brawl (25%).
 
 | Group | Leader | Job | Reward |
 |---|---|---|---|
-| Bikers | Diesel Rodd | **Loose Lips.** A club informant is hiding somewhere in town (a different building each time). Knock on the door to bring him out, then deal with him. | $5,000 and 100 XP |
+| Bikers | Diesel Rodd | **Loose Lips.** A club informant is hiding somewhere in town (a different building each time). Knock on the door to bring him out, then deal with him. He fights back. | $5,000 and 100 XP |
+| Bikers | Diesel Rodd | **Club Brawl.** A rival biker gang of 3 to 6 has gathered somewhere in town, marked on your map. Get close or start a fight and the whole gang comes at you. Bigger gangs and more guns turn up at higher ranks. | $7,500 and 200 XP |
 | Businessmen | Johnny Smith | **The Audit.** An auditor follows a daily routine around town. Find him and deal with him. | $5,000 and 100 XP |
-| Hippies | Krystal Bird | **Special Delivery.** Carry a brick of Krystal's Cosmic Caps from one dead drop to another within 2 days. Or keep it... | Grow supplies (3 Extra Long-Life Soil, 3 Speed Grow, 1 PGR, 1 Fertilizer) and 100 XP |
+| Hippies | Krystal Bird | **Special Delivery.** Carry a brick of Krystal's Cosmic Caps from one dead drop to another within 2 days. Or keep it... | Grow supplies (3 Extra Long-Life Soil, 3 Speed Grow, 3 PGR, 3 Fertilizer) and 100 XP |
 | Party Bus | Chad Chaddington | **Spread the Word.** Invite 5 townspeople to the Party Bus. Some will say no. | $2,500, 5 Energy Drinks and 100 XP |
 
 ### Krystal's Cosmic Caps
@@ -49,13 +60,13 @@ A shroom product only Krystal has, and the package in the hippies' job.
 - **Deliver it** to the second dead drop within 2 days and the hippies collect it, then tell Krystal for your reward.
 - **Or keep it.** If it isn't delivered in time, or the hippies leave town first, the job fails, the hippies lose **1.0** relationship with you, and the shrooms are added to your Product Manager so you can sell them. Unpacking the brick counts as keeping it.
 
-The bikers' and businessmen's jobs involve violence against an NPC. The target is a new character made for the job, with a random name and look each time.
+The bikers' and businessmen's jobs involve violence against NPCs. The targets are new characters made for the jobs, with a random name and look each time.
 
 ### Settings
 Your mod manager's config editor (r2modman, Gale, Thunderstore Mod Manager) shows two sections, or edit `UserData/MelonPreferences.cfg` by hand with the game closed. They appear after you've started the game once with the mod. Restart the game after changing them.
 
 - **Buy Limits & Relationships:** max buy quantity (200), starting relationship (2.5), buy multiplier at relationship 0 and 5 (x0.5 and x1.5), relationship gained per visit (0.5), share of the limit you must sell for it (75%), penalties for punching, aiming at, pickpocketing and killing customers (0.25, 0.25, 0.25, 1.0) and their cooldown (20 seconds).
-- **Quests:** chance a leader has a job (50%), relationship reward (0.5), XP reward (100), cash for the bikers', businessmen's and Party Bus jobs ($5,000, $5,000, $2,500), and a debug mode.
+- **Quests:** chance a leader has a job (50%), relationship reward (0.5), cash and XP for each job (Loose Lips $5,000 and 100 XP, Club Brawl $7,500 and 200 XP, The Audit $5,000 and 100 XP, Special Delivery 100 XP, Spread the Word $2,500 and 100 XP), and a debug mode.
 
 ---
 
@@ -79,9 +90,9 @@ Your mod manager's config editor (r2modman, Gale, Thunderstore Mod Manager) show
 ## Compatibility and known issues
 
 - **Both builds exist, but the Mono build has had the most testing.** The IL2CPP build is newer and less tested.
-- **Multiplayer:** relationships are tracked by the host. Other players' screens (for example the arrival popup) may show the normal number without the relationship bonus. Quest XP is awarded by the host. **Every player needs the mod**, because Krystal's Cosmic Caps only exist with it.
+- **Multiplayer:** relationships are tracked by the host. Other players' screens (for example the arrival popup) may show the normal number without the relationship bonus. Quest XP, fights and Club Brawl's rivals are run by the host. **Every player needs the mod**, because Krystal's Cosmic Caps only exist with it.
 - **Removing the mod:** your save still loads, but any Krystal's Cosmic Caps in it disappear.
-- **Quests are new.** Some quest NPC outfits use items that may not exist in every game version. A missing item is skipped and logged instead of crashing.
+- **Quests are new,** and Club Brawl is the newest. Some quest NPC outfits use items that may not exist in every game version. A missing item is skipped and logged instead of crashing.
 
 ## Reporting problems
 

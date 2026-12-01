@@ -1,5 +1,5 @@
 using HarmonyLib;
-using BetterSpecialCustomers.Quests;
+using BetterSpecialCustomers.QuestUtils.GenericUtils; // JobLines
 using BetterSpecialCustomers.Quests.Bikers;
 
 
@@ -39,7 +39,7 @@ namespace BetterSpecialCustomers.Patches
             // ---- Second job: Club Brawl ----
             AltHandInText = "They're dealt with.",
             AltJob = ClubBrawlQuest.Job,
-            AltChance = 0.25f, // 50/50 for now
+            AltChance = 0.25f, // 25% Club Brawl, 75% Loose Lips (Club Brawl is the harder job)
             AltLines = new JobLines
             {
                 OfferLine = _ => $"There's a gathering of rival club members in {ClubBrawlTask.RegionName()}. Do us a solid and take them out.",
