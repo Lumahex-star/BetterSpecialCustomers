@@ -1,5 +1,7 @@
 using HarmonyLib;
 using BetterSpecialCustomers.Quests;
+using BetterSpecialCustomers.Quests.Businessmen;
+
 #if MONO
 using ScheduleOne.NPCs;
 #elif IL2CPP

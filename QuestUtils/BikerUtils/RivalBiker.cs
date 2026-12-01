@@ -5,13 +5,17 @@ using S1API.Entities;                              // NPC, NPCPrefabBuilder, Pla
 using S1API.Entities.Equippables;                  // Weapon (weapon paths)
 using S1API.Leveling;                              // LevelManager, FullRank, Rank
 using UnityEngine;
+using BetterSpecialCustomers.QuestUtils.GenericUtils;
+
+
+
 #if MONO
 using ScheduleOne.NPCs.Responses;                  // NPCResponses_Civilian
 #elif IL2CPP
 using Il2CppScheduleOne.NPCs.Responses;
 #endif
 
-namespace BetterSpecialCustomers.Quests
+namespace BetterSpecialCustomers.QuestUtils.BikerUtils
 {
     // A rival club member for Diesel's Club Brawl job. Like the informant, S1API creates these when the world loads
     // and there's no way to make more later, so they're "parked" far away until a brawl needs them.

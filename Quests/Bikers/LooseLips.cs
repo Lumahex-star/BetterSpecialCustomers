@@ -1,4 +1,6 @@
 ﻿using System;
+using BetterSpecialCustomers.QuestUtils.BikerUtils;
+using BetterSpecialCustomers.QuestUtils.GenericUtils;
 using MelonLoader;
 using S1API.Entities;               // NPC
 using S1API.Entities.Appearances.AccessoryFields;     // Chest, Feet, Neck, Head, Hands, Waist
@@ -10,7 +12,7 @@ using S1API.Quests;                 // Quest
 using S1API.Saveables;              // SaveableField
 using UnityEngine;
 
-namespace BetterSpecialCustomers.Quests
+namespace BetterSpecialCustomers.Quests.Bikers
 {
     // Diesel Rodd's job: a club informant hiding in a random building (picked each run). The shared rules (roll, start, reward, reset) are in
     // JobController; this file holds only what is specific to the bikers.
@@ -128,7 +130,7 @@ namespace BetterSpecialCustomers.Quests
             }
 
             // Vanilla's Quest_DefeatCartel only counts a kill (IsDead), so we do the same.
-            OnDeath += BikersQuest.Job.OnObjectiveDone;
+            OnDeath += LooseLips.Job.OnObjectiveDone;
             Refresh();
         }
 
@@ -202,18 +204,19 @@ namespace BetterSpecialCustomers.Quests
         }
     }
 
-    public class BikersQuest : Quest
+    public class LooseLips : Quest
     {
         internal static readonly JobController Job = new JobController(new JobDefinition
         {
             QuestIdPrefix = "bikers_informant_quest",
             RewardLogLabel = "Diesel's informant job",
-            CashReward = () => ModConfig.BikersCashReward.Value,
+            CashReward = () => ModConfig.LooseLipsCashReward.Value,
+            XpReward = () => ModConfig.LooseLipsXpReward.Value,
             GetSave = () => BikersQuestSave.Instance?.Data,
             PickName = Informant.PickName,
             PickBuilding = Informant.PickHideout,
             RefreshTarget = Informant.Refresh,
-            CreateQuest = id => QuestManager.CreateQuest<BikersQuest>(id),
+            CreateQuest = id => QuestManager.CreateQuest<LooseLips>(id),
         });
 
         protected override string Title => "Loose Lips";

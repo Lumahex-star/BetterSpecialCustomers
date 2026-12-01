@@ -6,13 +6,18 @@ using S1API.Map;                    // Region
 using S1API.Quests;                 // Quest
 using S1API.Saveables;              // SaveableField
 using UnityEngine;                  // Vector3, Mathf
+using BetterSpecialCustomers.QuestUtils.BikerUtils;
+using BetterSpecialCustomers.QuestUtils.GenericUtils;
+
+
+
 #if MONO
 using ScheduleOne.Cartel;           // CartelRegionActivities, CartelAmbushLocation
 #elif IL2CPP
 using Il2CppScheduleOne.Cartel;
 #endif
 
-namespace BetterSpecialCustomers.Quests
+namespace BetterSpecialCustomers.Quests.Bikers
 {
     // Diesel Rodd's second job: "Club Brawl". A rival club has gathered somewhere in town, and the player has to
     // take them all out. The shared rules (roll, start, reward, reset) are in JobController. The rivals themselves
@@ -296,7 +301,8 @@ namespace BetterSpecialCustomers.Quests
         {
             QuestIdPrefix = "bikers_brawl_quest",
             RewardLogLabel = "Diesel's club brawl job",
-            CashReward = () => ModConfig.BikersCashReward.Value, // TODO: give Club Brawl its own (bigger) setting
+            CashReward = () => ModConfig.ClubBrawlCashReward.Value, 
+            XpReward = () => ModConfig.ClubBrawlXpReward.Value,
             GetSave = () => ClubBrawlQuestSave.Instance?.Data,
             PickName = () => string.Empty,   // no target to name
             RefreshTarget = ClubBrawlTask.Refresh,

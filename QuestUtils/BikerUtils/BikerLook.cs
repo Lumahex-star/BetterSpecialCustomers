@@ -1,11 +1,12 @@
-﻿using S1API.Entities;                                 // NPCAppearance
+﻿using BetterSpecialCustomers.QuestUtils.GenericUtils;
+using S1API.Entities;                                 // NPCAppearance
 using S1API.Entities.Appearances.AccessoryFields;     // Chest, Bottom, Feet, Waist, Head, Hands, Neck
 using S1API.Entities.Appearances.BodyLayerFields;     // ChestTattoos, LeftArmTattoos
 using S1API.Entities.Appearances.CustomizationFields; // Gender, Height, Weight, SkinColor, HairColor, HairStyle...
 using S1API.Entities.Appearances.FaceLayerFields;     // Face, FacialHair
 using UnityEngine;
 
-namespace BetterSpecialCustomers.Quests
+namespace BetterSpecialCustomers.QuestUtils.BikerUtils
 {
     // A random biker look: natural skin and hair, the game's biker clothes, and some variety (tattoos, headwear,
     // gloves, a chain). Used by the informant and the Club Brawl rivals, so every biker looks different.

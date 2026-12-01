@@ -1,11 +1,12 @@
 using System;
 using System.Collections.Generic;
+using BetterSpecialCustomers.QuestUtils.GenericUtils;
 using MelonLoader;
 using S1API.Internal.Abstraction;   // Saveable
 using S1API.Quests;                 // Quest
 using S1API.Saveables;              // SaveableField
 
-namespace BetterSpecialCustomers.Quests
+namespace BetterSpecialCustomers.Quests.PartyBus
 {
     // Chad Chaddington's job: "spread the word". The player invites ordinary NPCs to the Party Bus, and some say no.
     // The shared rules (roll, start, reward, reset) are in JobController; the invite option on each NPC is added
@@ -72,7 +73,7 @@ namespace BetterSpecialCustomers.Quests
             UpdateObjectiveTitle();
             Melon<Core>.Logger.Msg($"[quest] {npcId} {(accepted ? "accepted" : "turned down")} the invite ({save.Run.Accepted}/{PeopleNeeded})");
 
-            if (save.Run.Accepted >= PeopleNeeded) PartyBusQuest.Job.OnObjectiveDone();
+            if (save.Run.Accepted >= PeopleNeeded) SpreadTheWord.Job.OnObjectiveDone();
             return accepted;
         }
 
@@ -81,7 +82,7 @@ namespace BetterSpecialCustomers.Quests
 
         private static void UpdateObjectiveTitle()
         {
-            var entries = PartyBusQuest.Job.Quest?.QuestEntries;
+            var entries = SpreadTheWord.Job.Quest?.QuestEntries;
             if (entries != null && entries.Count > 0) entries[0].Title = ObjectiveText(Save.Run.Accepted);
         }
 
@@ -95,7 +96,7 @@ namespace BetterSpecialCustomers.Quests
         }
     }
 
-    public class PartyBusQuest : Quest
+    public class SpreadTheWord : Quest
     {
         internal static readonly JobController Job = new JobController(new JobDefinition
         {
@@ -106,7 +107,7 @@ namespace BetterSpecialCustomers.Quests
             GetSave = () => PartyBusQuestSave.Instance?.Data,
             PickName = () => string.Empty,         // no target to name
             RefreshTarget = PartyTask.Refresh,
-            CreateQuest = id => QuestManager.CreateQuest<PartyBusQuest>(id),
+            CreateQuest = id => QuestManager.CreateQuest<SpreadTheWord>(id),
         });
 
         protected override string Title => "Spread the Word";

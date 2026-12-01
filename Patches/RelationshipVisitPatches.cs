@@ -3,6 +3,8 @@ using HarmonyLib;
 using MelonLoader;
 using BetterSpecialCustomers.Diagnostics;
 using BetterSpecialCustomers.Relationships;
+using BetterSpecialCustomers.QuestUtils.GenericUtils;
+
 #if MONO
 using ScheduleOne.SpecialCustomers;
 #elif IL2CPP
@@ -74,6 +76,6 @@ public class RelationshipDeparturePatch
             return;
 
         GroupRelationships.EndVisit(group.GroupId);
-        BetterSpecialCustomers.Quests.JobController.OnGroupLeft(group.GroupId);
+        JobController.OnGroupLeft(group.GroupId);
     }
 }

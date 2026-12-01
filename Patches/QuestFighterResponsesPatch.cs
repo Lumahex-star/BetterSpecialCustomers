@@ -2,8 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
-using BetterSpecialCustomers.Quests;
 using MelonLoader;
+using BetterSpecialCustomers.Quests.Bikers;
+using BetterSpecialCustomers.QuestUtils.BikerUtils;
+
+
 #if MONO
 using FishNet;
 using ScheduleOne.AvatarFramework.Emotions;

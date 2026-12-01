@@ -7,6 +7,7 @@ using S1API.Items;                  // ItemManager, LegalStatus
 using S1API.Products;               // CustomProductItemCreator, ProductKindBuilder, Quality, ...
 using S1API.Properties;             // EffectCreator, CustomEffect
 using UnityEngine;
+
 #if MONO
 using GameRegistry = ScheduleOne.Registry;
 using GameItemInstance = ScheduleOne.ItemFramework.ItemInstance;
@@ -31,7 +32,7 @@ using GameShroomVisualsSetter = Il2CppScheduleOne.Product.ShroomVisualsSetter;
 using GameQuality = Il2CppScheduleOne.ItemFramework.EQuality;
 #endif
 
-namespace BetterSpecialCustomers.Quests
+namespace BetterSpecialCustomers.QuestUtils.HippiesUtils
 {
     // Krystal's Cosmic Caps: the shrooms the hippies' package job carries. A mod-only product (nobody can grow, cook or
     // mix it), so a brick of it in the drop can only be the one Krystal left. It is registered through S1API's generic

@@ -3,6 +3,12 @@ using MelonLoader;
 using S1API.Entities.Equippables; // Weapon (asset paths)
 using S1API.Leveling;             // LevelManager, FullRank, Rank
 using UnityEngine;
+using BetterSpecialCustomers.Quests.Bikers;
+using BetterSpecialCustomers.QuestUtils.GenericUtils;
+
+
+
+
 #if MONO
 using FishNet;
 using ScheduleOne.NPCs.Responses;
@@ -13,7 +19,7 @@ using Il2CppScheduleOne.NPCs.Responses;
 using Il2CppScheduleOne.PlayerScripts;
 #endif
 
-namespace BetterSpecialCustomers.Quests
+namespace BetterSpecialCustomers.QuestUtils.BikerUtils
 {
     // Makes the bikers' informant fight back whenever he is provoked: aimed at, hit, shot, pickpocketed, or hearing
     // gunshots or explosions. He fights with a knife until the player reaches Hustler III, then with an M1911.

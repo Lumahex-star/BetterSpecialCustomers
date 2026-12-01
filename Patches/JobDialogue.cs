@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using MelonLoader;
-using BetterSpecialCustomers.Quests;
 using Il2CppGameKit.Utilities.Types;
+using BetterSpecialCustomers.QuestUtils.GenericUtils;
+
 
 #if MONO
 using ScheduleOne.DevUtilities;

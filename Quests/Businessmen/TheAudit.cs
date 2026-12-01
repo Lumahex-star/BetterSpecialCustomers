@@ -1,4 +1,5 @@
 ﻿using System;
+using BetterSpecialCustomers.QuestUtils.GenericUtils;
 using MelonLoader;
 using S1API.Entities;               // NPC
 using S1API.Entities.Appearances.AccessoryFields;     // Chest, Feet, Neck, Head, Hands
@@ -11,7 +12,7 @@ using S1API.Quests;                 // Quest
 using S1API.Saveables;              // SaveableField
 using UnityEngine;
 
-namespace BetterSpecialCustomers.Quests
+namespace BetterSpecialCustomers.Quests.Businessmen
 {
     // Johnny Smith's job: an auditor with a strict daily routine. The shared rules (roll, start, reward, reset) are in
     // JobController; this file holds only what is specific to the businessmen.

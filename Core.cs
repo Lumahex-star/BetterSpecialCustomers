@@ -2,6 +2,12 @@
 using UnityEngine;
 using MelonLoader.Utils;
 using HarmonyLib;
+using BetterSpecialCustomers.Quests.Bikers;
+using BetterSpecialCustomers.Quests.Hippies;
+using BetterSpecialCustomers.QuestUtils.HippiesUtils;
+
+
+
 
 // Conditional compilation example for IL2CPP and MONO
 // #if <Build config> is used to check the build configuration
@@ -32,7 +38,7 @@ namespace BetterSpecialCustomers
             BetterSpecialCustomers.Diagnostics.PatchDiagnostics.PatchAllClasses(HarmonyInstance);
             BetterSpecialCustomers.Diagnostics.PatchDiagnostics.ListPatchedMethods(HarmonyInstance);
             // Krystal's shrooms must exist before a save's items are restored, so register them as each save starts loading.
-            S1API.Lifecycle.GameLifecycle.OnPreLoad += BetterSpecialCustomers.Quests.KrystalsShrooms.Register;
+            S1API.Lifecycle.GameLifecycle.OnPreLoad += KrystalsShrooms.Register;
         }
 
         public override void OnUpdate()
@@ -41,9 +47,9 @@ namespace BetterSpecialCustomers
             if (Time.unscaledTime >= _nextQuestTick)
             {
                 _nextQuestTick = Time.unscaledTime + 1f;
-                BetterSpecialCustomers.Quests.HippiesTask.Tick();
-                BetterSpecialCustomers.Quests.Informant.Tick(); // puts the bikers' informant back in his hideout after a knock
-                BetterSpecialCustomers.Quests.ClubBrawlTask.Tick(); // gathers the rivals and runs the brawl
+                HippiesTask.Tick();
+                Informant.Tick(); // puts the bikers' informant back in his hideout after a knock
+                ClubBrawlTask.Tick(); // gathers the rivals and runs the brawl
             }
         }
 

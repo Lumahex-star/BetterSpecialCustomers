@@ -8,6 +8,7 @@ using S1API.Leveling;               // LevelManager
 using S1API.Money;                  // Money
 using S1API.Quests;                 // Quest
 using UnityEngine;
+
 #if MONO
 using GameNPC = ScheduleOne.NPCs.NPC;
 using GameBuilding = ScheduleOne.Map.NPCEnterableBuilding;
@@ -26,7 +27,7 @@ using GameAvatarObject = Il2CppScheduleOne.Core.Avatar.AvatarObject;
 using GameAvatarObjectLibrary = Il2CppScheduleOne.Avatar.AvatarObjectLibrary;
 #endif
 
-namespace BetterSpecialCustomers.Quests
+namespace BetterSpecialCustomers.QuestUtils.GenericUtils
 {
     // Everything the "kill a target for a group leader" jobs need to remember. Each group stores one of these inside
     // its own Saveable (see BikersQuestSave / BusinessmenQuestSave); S1API saves it as JSON.
@@ -66,6 +67,7 @@ namespace BetterSpecialCustomers.Quests
         public string QuestIdPrefix;
         public string RewardLogLabel;                 // e.g. "Diesel's informant job"
         public Func<int> CashReward;                  // optional: the job's cash reward setting (none if null)
+        public Func<int> XpReward;                    // XP awarded upon completion (none if null)
         public Action GrantExtraReward;               // optional: e.g. hand the player items
 
         public Func<JobSaveData> GetSave;             // null until the save has loaded
@@ -226,7 +228,7 @@ namespace BetterSpecialCustomers.Quests
         private void HandleComplete()
         {
             int cash = _def.CashReward?.Invoke() ?? 0;
-            int xp = ModConfig.JobXpReward.Value;
+            int xp = _def.XpReward?.Invoke() ?? 0;
             if (cash > 0) Money.ChangeCashBalance(cash, true, true);
             LevelManager.AddXP(xp);
             _def.GrantExtraReward?.Invoke();

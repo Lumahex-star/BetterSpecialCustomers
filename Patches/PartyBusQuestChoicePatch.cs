@@ -1,5 +1,7 @@
 using HarmonyLib;
 using BetterSpecialCustomers.Quests;
+using BetterSpecialCustomers.Quests.PartyBus;
+
 #if MONO
 using ScheduleOne.NPCs;
 #elif IL2CPP
@@ -18,7 +20,7 @@ namespace BetterSpecialCustomers.Patches
             AskText = "Need a hand with anything?",
             HandInText = "The word is out.",
             AskSeconds = 8f,
-            Job = PartyBusQuest.Job,
+            Job = SpreadTheWord.Job,
             Lines = new JobLines
             {
                 OfferLine = _ => $"Dude, yes! We need people to know the bus is in town and tonight is ON. " +

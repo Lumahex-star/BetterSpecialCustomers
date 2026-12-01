@@ -1,5 +1,7 @@
 using HarmonyLib;
 using BetterSpecialCustomers.Quests;
+using BetterSpecialCustomers.Quests.Hippies;
+
 #if MONO
 using ScheduleOne.NPCs;
 #elif IL2CPP
@@ -18,7 +20,7 @@ namespace BetterSpecialCustomers.Patches
             AskText = "Can I do anything for the group?",
             HandInText = "Your shrooms have been delivered.",
             AskSeconds = 8f,
-            Job = HippiesQuest.Job,
+            Job = SpecialDelivery.Job,
             Lines = new JobLines
             {
                 OfferLine = _ => "Oh, bless you. I've pressed a brick of my special caps for a friend, and we can't be seen with it. " +

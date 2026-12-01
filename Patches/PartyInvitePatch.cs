@@ -1,5 +1,6 @@
 using HarmonyLib;
-using BetterSpecialCustomers.Quests;
+using BetterSpecialCustomers.Quests.PartyBus;
+
 #if MONO
 using ScheduleOne.Dialogue;
 using ScheduleOne.NPCs;
