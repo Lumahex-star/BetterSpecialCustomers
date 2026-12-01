@@ -3,6 +3,12 @@ using MelonLoader;
 using S1API.Entities.Equippables; // Weapon (asset paths)
 using S1API.Leveling;             // LevelManager, FullRank, Rank
 using UnityEngine;
+using BetterSpecialCustomers.Quests.Bikers;
+using BetterSpecialCustomers.QuestUtils.GenericUtils;
+
+
+
+
 #if MONO
 using FishNet;
 using ScheduleOne.NPCs.Responses;
@@ -13,7 +19,7 @@ using Il2CppScheduleOne.NPCs.Responses;
 using Il2CppScheduleOne.PlayerScripts;
 #endif
 
-namespace BetterSpecialCustomers.Quests
+namespace BetterSpecialCustomers.QuestUtils.BikerUtils
 {
     // Makes the bikers' informant fight back whenever he is provoked: aimed at, hit, shot, pickpocketed, or hearing
     // gunshots or explosions. He fights with a knife until the player reaches Hustler III, then with an M1911.
@@ -64,13 +70,13 @@ namespace BetterSpecialCustomers.Quests
                 responses.OnPickpocketFailed += OnProvoked;
 #elif IL2CPP
                 // See RelationshipLossPatch.AddHandler for why IL2CPP needs this instead of "+=".
-                responses.OnNonLethallyAttackedByPlayer = Patches.RelationshipLossPatch.AddHandler(responses.OnNonLethallyAttackedByPlayer, OnProvoked);
-                responses.OnRepeatedlyNonLethallyAttackedByPlayer = Patches.RelationshipLossPatch.AddHandler(responses.OnRepeatedlyNonLethallyAttackedByPlayer, OnProvoked);
-                responses.OnLethallyAttackedByPlayer = Patches.RelationshipLossPatch.AddHandler(responses.OnLethallyAttackedByPlayer, OnProvoked);
-                responses.OnAimedAtByPlayer = Patches.RelationshipLossPatch.AddHandler(responses.OnAimedAtByPlayer, OnProvoked);
-                responses.OnPickpocketFailed = Patches.RelationshipLossPatch.AddHandler(responses.OnPickpocketFailed, OnProvoked);
+                responses.OnNonLethallyAttackedByPlayer = Patches.RelationshipPatches.RelationshipLossPatch.AddHandler(responses.OnNonLethallyAttackedByPlayer, OnProvoked);
+                responses.OnRepeatedlyNonLethallyAttackedByPlayer = Patches.RelationshipPatches.RelationshipLossPatch.AddHandler(responses.OnRepeatedlyNonLethallyAttackedByPlayer, OnProvoked);
+                responses.OnLethallyAttackedByPlayer = Patches.RelationshipPatches.RelationshipLossPatch.AddHandler(responses.OnLethallyAttackedByPlayer, OnProvoked);
+                responses.OnAimedAtByPlayer = Patches.RelationshipPatches.RelationshipLossPatch.AddHandler(responses.OnAimedAtByPlayer, OnProvoked);
+                responses.OnPickpocketFailed = Patches.RelationshipPatches.RelationshipLossPatch.AddHandler(responses.OnPickpocketFailed, OnProvoked);
 #endif
-                Melon<Core>.Logger.Msg("[quest] the informant will fight back when provoked");
+                ModLog.Debug("[quest] the informant will fight back when provoked");
             }
             catch (Exception ex)
             {
@@ -84,8 +90,11 @@ namespace BetterSpecialCustomers.Quests
             string weapon = WeaponForRank();
             if (informant.CombatBehaviour.DefaultWeaponAssetPath == weapon) return;
             informant.CombatBehaviour.DefaultWeaponAssetPath = weapon;
-            if (ModConfig.DebugMode.Value) Melon<Core>.Logger.Msg($"[quest] the informant is armed with {weapon}");
+            ModLog.Debug($"[quest] the informant is armed with {weapon}");
         }
+
+        // Called by QuestFighterResponsesPatch when he's hit, instead of the game's civilian "cower or flee" reaction.
+        internal static void FightBack(Player attacker) => OnProvoked(attacker);
 
         // Any provocation: arm him, then go after whoever did it.
         private static void OnProvoked(Player attacker)
@@ -102,7 +111,7 @@ namespace BetterSpecialCustomers.Quests
                 if (combat == null) return;
                 if (combat.Active) return; // already fighting
                 combat.SetTargetAndEnable_Server(attacker.NetworkObject);
-                if (ModConfig.DebugMode.Value) Melon<Core>.Logger.Msg("[quest] the informant was provoked and is attacking");
+                ModLog.Debug("[quest] the informant was provoked and is attacking");
             }
             catch (Exception ex)
             {

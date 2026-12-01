@@ -4,6 +4,7 @@ using HarmonyLib;
 using MelonLoader;
 using BetterSpecialCustomers.Diagnostics;
 using BetterSpecialCustomers.Relationships;
+
 #if MONO
 using ScheduleOne.Levelling;
 using ScheduleOne.SpecialCustomers;
@@ -12,7 +13,7 @@ using Il2CppScheduleOne.Levelling;
 using Il2CppScheduleOne.SpecialCustomers;
 #endif
 
-namespace BetterSpecialCustomers.Patches;
+namespace BetterSpecialCustomers.Patches.BuyLimitPatches;
 
 /// <summary>
 /// IL2CPP-only fallback for the buy limit.
@@ -119,7 +120,7 @@ internal static class BuyLimitFieldSync
             MaxQuantity.Set(data, top);
 
             if (PatchDiagnostics.Enabled)
-                Melon<Core>.Logger.Msg(
+                ModLog.Debug(
                     $"[diag] BuyLimitFieldSync [{groupId}]: base {originalBase} -> {baseQuantity}, perRank {oldPerRank} -> {perRank}, max {oldMax} -> {top} " +
                     $"(relationship x{GroupRelationships.GetMultiplier(groupId):0.00}; Kingpin limit = {Math.Min(baseQuantity + perRank * topRank, top)})");
         }

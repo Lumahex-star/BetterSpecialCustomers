@@ -6,13 +6,18 @@ using S1API.Map;                    // Region
 using S1API.Quests;                 // Quest
 using S1API.Saveables;              // SaveableField
 using UnityEngine;                  // Vector3, Mathf
+using BetterSpecialCustomers.QuestUtils.BikerUtils;
+using BetterSpecialCustomers.QuestUtils.GenericUtils;
+
+
+
 #if MONO
 using ScheduleOne.Cartel;           // CartelRegionActivities, CartelAmbushLocation
 #elif IL2CPP
 using Il2CppScheduleOne.Cartel;
 #endif
 
-namespace BetterSpecialCustomers.Quests
+namespace BetterSpecialCustomers.Quests.Bikers
 {
     // Diesel Rodd's second job: "Club Brawl". A rival club has gathered somewhere in town, and the player has to
     // take them all out. The shared rules (roll, start, reward, reset) are in JobController. The rivals themselves
@@ -53,7 +58,7 @@ namespace BetterSpecialCustomers.Quests
     internal static class ClubBrawlTask
     {
         // How close the player has to get before the gang attacks (or the spot's own radius, if that's bigger).
-        private const float AggroDistance = 15f;
+        private const float AggroDistance = 15f; // about half a street
 
         private static ClubBrawlQuestSave Save => ClubBrawlQuestSave.Instance;
 
@@ -124,7 +129,7 @@ namespace BetterSpecialCustomers.Quests
 
                 run.Region = (int)region;
                 run.LocationIndex = UnityEngine.Random.Range(0, spots.Length);
-                Melon<Core>.Logger.Msg($"[quest] club brawl picked {RegionName()}, spot {run.LocationIndex} at {spots[run.LocationIndex].transform.position}");
+                ModLog.Debug($"[quest] club brawl picked {RegionName()}, spot {run.LocationIndex} at {spots[run.LocationIndex].transform.position}");
                 return; // found one, stop looking
             }
 
@@ -161,7 +166,8 @@ namespace BetterSpecialCustomers.Quests
             return nearest;
         }
 
-        // Brings one rival to each ambush point, where they hang around until provoked.
+        // Brings the gang to the ambush points, where they hang around until provoked. The gang is 3 to 6 rivals
+        // (bigger at higher ranks) with a mix of weapons (see RivalBiker.PickGangSize and PickWeapons).
         private static void GatherRivals(CartelAmbushLocation spot, BrawlRun run)
         {
             if (RivalBiker.All.Count == 0)
@@ -170,20 +176,31 @@ namespace BetterSpecialCustomers.Quests
                 return;
             }
 
+            int count = Mathf.Min(RivalBiker.PickGangSize(), RivalBiker.All.Count); // never more rivals than we have
+            string[] weapons = RivalBiker.PickWeapons(count);
             var points = spot.AmbushPoints;
-            int count = Mathf.Min(points.Length, RivalBiker.All.Count); // never more rivals than we have
 
             _rivals.Clear();
+            var takenNames = new HashSet<string>(); // so two rivals never share a name
             for (int i = 0; i < count; i++)
             {
+                // One rival per ambush point. If the gang is bigger than the spot has points, the extras stand
+                // close to one of the others (a random step away, so they don't stand inside each other).
+                Vector3 position = points != null && points.Length > 0 ? points[i % points.Length].position : spot.transform.position;
+                if (points == null || i >= points.Length)
+                {
+                    Vector2 step = UnityEngine.Random.insideUnitCircle.normalized * UnityEngine.Random.Range(1f, 2f);
+                    position += new Vector3(step.x, 0f, step.y);
+                }
+
                 var rival = RivalBiker.All[i];
-                rival.Deploy(points[i].position);
+                rival.Deploy(position, RivalBiker.PickName(takenNames), weapons[i]);
                 _rivals.Add(rival);
             }
 
             _fighting = false;
             run.Spawned = true;
-            Melon<Core>.Logger.Msg($"[quest] club brawl: {_rivals.Count} rivals gathered in {RegionName()}");
+            ModLog.Debug($"[quest] club brawl: {_rivals.Count} rivals gathered in {RegionName()}");
         }
 
         // Has the gang been provoked? The player came close, or picked a fight with (or knocked down) one of them.
@@ -227,7 +244,7 @@ namespace BetterSpecialCustomers.Quests
                         _fighting = true;
                         foreach (var rival in _rivals)
                             if (!rival.IsDown) rival.Attack(target);
-                        Melon<Core>.Logger.Msg("[quest] club brawl: the rivals are attacking!");
+                        ModLog.Debug("[quest] club brawl: the rivals are attacking!");
                     }
                     return;
                 }
@@ -239,13 +256,13 @@ namespace BetterSpecialCustomers.Quests
                     var target = NearestPlayer(rival.Position);
                     if (target == null) continue;
                     rival.Attack(target);
-                    if (ModConfig.DebugMode.Value) Melon<Core>.Logger.Msg($"[quest] club brawl: sent {rival.FirstName} back into the fight");
+                    ModLog.Debug($"[quest] club brawl: sent {rival.FirstName} back into the fight");
                 }
 
                 // Once every rival is down, the job's done.
                 if (_rivals.Count > 0 && _rivals.TrueForAll(r => r.IsDown))
                 {
-                    Melon<Core>.Logger.Msg("[quest] club brawl: all rivals are down");
+                    ModLog.Debug("[quest] club brawl: all rivals are down");
                     ClubBrawlQuest.Job.OnObjectiveDone();
                 }
             
@@ -284,7 +301,8 @@ namespace BetterSpecialCustomers.Quests
         {
             QuestIdPrefix = "bikers_brawl_quest",
             RewardLogLabel = "Diesel's club brawl job",
-            CashReward = () => ModConfig.BikersCashReward.Value, // TODO: give Club Brawl its own (bigger) setting
+            CashReward = () => ModConfig.ClubBrawlCashReward.Value, 
+            XpReward = () => ModConfig.ClubBrawlXpReward.Value,
             GetSave = () => ClubBrawlQuestSave.Instance?.Data,
             PickName = () => string.Empty,   // no target to name
             RefreshTarget = ClubBrawlTask.Refresh,

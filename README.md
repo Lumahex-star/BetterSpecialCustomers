@@ -4,6 +4,14 @@ A [MelonLoader](https://melonwiki.xyz/) mod for **Schedule I** that makes the Sp
 
 **Current version: 1.1.0**
 
+### What's new in 1.2.0 (in development)
+
+- **Club Brawl.** Diesel Rodd has a second job: a rival biker gang has gathered somewhere in town, and he wants them taken out. See [Club Brawl](#club-brawl).
+- **Tougher bikers.** Diesel's informant now fights back when provoked, and he and the Club Brawl rivals look angry, not scared, when they're hit.
+- **Better-dressed targets.** The informant and the auditor wear their proper outfits again, and every biker gets a random look.
+- **Loose Lips moves around.** The informant hides in a different building each time.
+- **Per-job rewards.** Every job has its own XP setting, and each job's cash has its own setting too. See [Settings](#settings).
+
 ### What's new in 1.1.0
 
 - **Krystal's Cosmic Caps.** The hippies' job now has you carry a brick of a new, mod-only shroom product, and you can keep it if you're willing to anger the hippies. See [Krystal's Cosmic Caps](#krystals-cosmic-caps).
@@ -30,14 +38,25 @@ At the top rank and top relationship, a group can buy up to **300 units** (200 x
 
 ### Special Customer quests
 
-Each group's leader can now ask you for a job. Open the leader's dialogue and ask. Each visit there is a **50% chance** they have something for you, decided once per visit. If they don't, they say so and you can try again next visit. Finishing a job pays a reward and adds **+0.5** to your relationship with the group, which takes effect on their next visit like any other gain. Jobs can be done once per visit, and an unfinished job is dropped when the group leaves. The chance and the rewards can be changed in the [settings](#settings).
+Each group's leader can now ask you for a job. Open the leader's dialogue and ask. Each visit there is a **50% chance** they have something for you, decided once per visit. If they don't, they say so and you can try again next visit. Finishing a job pays a reward and adds **+0.5** to your relationship with the group, which takes effect on their next visit like any other gain. Jobs can be done once per visit, and an unfinished job is dropped when the group leaves. The chance and the rewards can be changed in the [settings](#settings). Diesel Rodd has two jobs: when he has one, it's **Loose Lips** 75% of the time and **Club Brawl** 25% of the time.
 
 | Group | Leader | Job | Reward |
 |---|---|---|---|
-| Bikers | Diesel Rodd | **Loose Lips.** A club informant is hiding somewhere in town (a different building each time). Knock on the door to bring him out and kill him. | $5,000, 100 XP |
+| Bikers | Diesel Rodd | **Loose Lips.** A club informant is hiding somewhere in town (a different building each time). Knock on the door to bring him out and kill him. He fights back. | $5,000, 100 XP |
+| Bikers | Diesel Rodd | **Club Brawl.** A rival biker gang of 3 to 6 has gathered somewhere in town, marked on your map. Take them all out. See [Club Brawl](#club-brawl). | $7,500, 200 XP |
 | Businessmen | Johnny Smith | **The Audit.** An auditor follows a daily routine around town (home, the Tall Tower, a cafe, dinner). Find and kill him. | $5,000, 100 XP |
-| Hippies | Krystal Bird | **Special Delivery.** Carry a brick of Krystal's Cosmic Caps from one dead drop to another within 2 days. You can keep it instead (see below). | Grow supplies (3 Extra Long-Life Soil, 3 Speed Grow, PGR, Fertilizer), 100 XP |
+| Hippies | Krystal Bird | **Special Delivery.** Carry a brick of Krystal's Cosmic Caps from one dead drop to another within 2 days. You can keep it instead (see below). | Grow supplies (3 Extra Long-Life Soil, 3 Speed Grow, 3 PGR, 3 Fertilizer), 100 XP |
 | Party Bus | Chad Chaddington | **Spread the Word.** Invite 5 townspeople to the Party Bus. Each one can turn you down. | $2,500, 5 Energy Drinks, 100 XP |
+
+#### Club Brawl
+
+Diesel names the region, and the spot is marked on your map and compass. The rival gang hangs around there until you get close (about 15 metres) or pick a fight with one of them; then the whole gang attacks. Beat them all (dead or knocked out), then tell Diesel.
+
+- **Gang size:** 3 to 6 rivals. Small gangs are more likely at low ranks and big gangs at high ranks, but any size can turn up at any rank. The chances for 3/4/5/6 go from 40/30/20/10% at Street Rat to 10/20/30/40% at Kingpin.
+- **Weapons:** each rival has his own, mostly fists, broken bottles and knives. From Hustler III one of them may have a gun (an M1911 or a revolver); from Enforcer up to two can, and they can be shotguns. Guns get more likely the higher your rank.
+- **Every rival is different:** a random name and a random biker look each time.
+- **They don't back down:** aiming at a rival, or gunfire nearby, makes him fight rather than flee, and anyone who loses sight of you comes back for more.
+- **Save and reload:** if you reload in the middle of a brawl, the gang gathers at the spot again.
 
 #### Krystal's Cosmic Caps
 
@@ -79,13 +98,24 @@ The mod's settings are MelonLoader preferences, kept in `UserData/MelonPreferenc
 |---|---|---|
 | `JobChance` | 0.5 | Chance a leader has a job on a visit |
 | `JobRelationshipReward` | 0.5 | Relationship gained for finishing a job |
-| `JobXpReward` | 100 | XP for finishing a job |
-| `BikersCashReward` | 5000 | Cash for Loose Lips |
-| `BusinessmenCashReward` | 5000 | Cash for The Audit |
-| `PartyBusCashReward` | 2500 | Cash for Spread the Word |
+| `LooseLipsCashReward` | 5000 | Cash for Loose Lips |
+| `LooseLipsXpReward` | 100 | XP for Loose Lips |
+| `ClubBrawlCashReward` | 7500 | Cash for Club Brawl |
+| `ClubBrawlXpReward` | 200 | XP for Club Brawl |
+| `TheAuditCashReward` | 5000 | Cash for The Audit |
+| `TheAuditXpReward` | 100 | XP for The Audit |
+| `SpecialDeliveryXpReward` | 100 | XP for Special Delivery (its main reward is the grow supplies) |
+| `SpreadTheWordCashReward` | 2500 | Cash for Spread the Word |
+| `SpreadTheWordXpReward` | 100 | XP for Spread the Word |
 | `DebugMode` | false | Leaders always have a job, and jobs can be repeated within a visit |
 
-Krystal's shrooms (price, addictiveness, colours, the Cosmic slowdown) and the hippies' job (theft penalty, deadline, grow-supply reward) are not settings yet; they are constants at the top of `Quests/KrystalsShrooms.cs` and `Quests/HippiesQuest.cs`.
+**Better Special Customers: Debug**
+
+| Setting | Default | What it does |
+|---|---|---|
+| `DebugLogging` | false | Writes step-by-step messages to `MelonLoader/Latest.log`. Warnings and errors are always written |
+
+Krystal's shrooms (price, addictiveness, colours, the Cosmic slowdown) and the hippies' job (theft penalty, deadline, grow-supply reward) are not settings yet; they are constants at the top of `QuestUtils/HippiesUtils/KrystalsShrooms.cs` and `Quests/Hippies/SpecialDelivery.cs`. The same goes for Diesel's 75/25 job split (`Patches/BikersQuestChoicePatch.cs`) and the Club Brawl gang size and weapons (`QuestUtils/BikerUtils/RivalBiker.cs`).
 
 ## Requirements
 
@@ -103,6 +133,10 @@ Krystal's shrooms (price, addictiveness, colours, the Cosmic slowdown) and the h
 
 > The Mono build has been tested. The IL2CPP build compiles from the same code but hasn't been tested yet.
 
+### Updating to 1.2.0
+
+**Finish any open job before you update.** A job that's open when you update can't be picked up again, and it's dropped when that group leaves town. The quest reward settings were renamed after their jobs, and `JobXpReward` is replaced by one XP setting per job, so if you had changed any of them, set them again.
+
 ### Updating from 1.0.0
 
 Replace the `.dll` and update S1API to 3.2.1 or later. Your relationships carry over. If you saved in the middle of Krystal's job, the old package in the dead drop is swapped for a brick of Krystal's Cosmic Caps, so pick it up again.
@@ -110,8 +144,9 @@ Replace the `.dll` and update S1API to 3.2.1 or later. Your relationships carry 
 ## Notes and limitations
 
 - **Multiplayer:** relationships are tracked by the host. Other players' screens (for example the arrival popup) may show the normal, relationship-free number. Every player needs the mod for Krystal's Cosmic Caps to exist on their side.
-- **Quests are new and lightly tested.** In particular the IL2CPP build, multiplayer clients, and the exact clothing items on the quest NPCs (a missing item is logged and skipped).
-- **Debug mode:** turn on the `DebugMode` [setting](#settings) to guarantee a job and repeat it as often as you like within a visit.
+- **Quests are new and lightly tested.** In particular the IL2CPP build, multiplayer clients, Club Brawl, and the exact clothing items on the quest NPCs (a missing item is logged and skipped). Fights and Club Brawl's rivals are run by the host.
+- **Debug mode:** turn on the `DebugMode` [setting](#settings) to guarantee a job and repeat it as often as you like within a visit. Diesel then picks between his two jobs fresh each time you ask.
+- **Detailed logging:** turn on the `DebugLogging` [setting](#settings) to see what the mod is doing step by step in `MelonLoader/Latest.log`: `[quest]` lines (jobs, outfit items, rival names and weapons, emotions, every building and outfit item in the game), relationship changes, and `[diag]` lines for the patches. It's off by default to keep the log tidy; warnings and errors are always written.
 
 ## Building
 

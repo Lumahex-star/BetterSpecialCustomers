@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using MelonLoader;
-using BetterSpecialCustomers.Quests;
-using Il2CppGameKit.Utilities.Types;
+using BetterSpecialCustomers.QuestUtils.GenericUtils;
+
+
+
 
 #if MONO
 using ScheduleOne.DevUtilities;
@@ -9,15 +11,17 @@ using ScheduleOne.Dialogue;
 using ScheduleOne.SpecialCustomers;
 using ScheduleOne.NPCs;
 #elif IL2CPP
+using Il2CppGameKit.Utilities.Types;
 using Il2CppScheduleOne.DevUtilities;
 using Il2CppScheduleOne.Dialogue;
 using Il2CppScheduleOne.SpecialCustomers;
 using Il2CppScheduleOne.NPCs;
 #endif
 
-namespace BetterSpecialCustomers.Patches
+namespace BetterSpecialCustomers.Patches.DialoguePatches
 {
-    // Adds one group leader's two job options to the leader's dialogue menu: "ask for a job" and "report back".
+    // Adds one group leader's job options to the leader's dialogue menu: "ask for a job" and "report back".
+    // A leader can have a second job (AltJob); one of the two is picked per visit.
     // The leader (and its DialogueController) is a single object reused for every group, so the options are added
     // once and each one checks that the current leader is this group's before showing.
     internal sealed class JobDialogue
@@ -46,13 +50,13 @@ namespace BetterSpecialCustomers.Patches
             if (controller == null || !_added.Add(controller.GetInstanceID())) return;
 
             // The check is asked every time the menu opens, and the leader's ID changes with each group.
-            DialogueChoiceUtil.Add(controller, AskText, () => leader.ID == LeaderId && Job.CanAsk(), OnAsk);
+            DialogueChoiceUtil.Add(controller, AskText, () => leader.ID == LeaderId && CanAsk(), OnAsk); // CanAsk() checks both jobs
             DialogueChoiceUtil.Add(controller, HandInText, () => leader.ID == LeaderId && Job.IsReadyToHandIn(), OnHandIn);
 
             if (AltJob != null)
                 DialogueChoiceUtil.Add(controller, AltHandInText, () => leader.ID == LeaderId && AltJob.IsReadyToHandIn(), OnAltHandIn);
 
-            MelonLogger.Msg($"[quest] added the quest choices for leader '{LeaderId}'");
+            ModLog.Debug($"[quest] added the quest choices for leader '{LeaderId}'");
         }
 
         private void OnAltHandIn()
@@ -86,7 +90,7 @@ namespace BetterSpecialCustomers.Patches
             }
 
             bool alt = UnityEngine.Random.value < AltChance;
-            MelonLogger.Msg($"[quest] {LeaderId} picked {(alt ? "the second" : "the first")} job this visit");
+            ModLog.Debug($"[quest] {LeaderId} picked {(alt ? "the second" : "the first")} job this visit");
             return alt ? (AltJob, AltLines) : (Job, Lines);
         }
 

@@ -2,13 +2,14 @@ using System;
 using HarmonyLib;
 using BetterSpecialCustomers.Diagnostics;
 using BetterSpecialCustomers.Relationships;
+
 #if MONO
 using ScheduleOne.SpecialCustomers;
 #elif IL2CPP
 using Il2CppScheduleOne.SpecialCustomers;
 #endif
 
-namespace BetterSpecialCustomers.Patches;
+namespace BetterSpecialCustomers.Patches.RelationshipPatches;
 
 // final quantity = (rank-based quantity) x (relationship multiplier)
 //

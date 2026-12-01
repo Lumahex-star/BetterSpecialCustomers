@@ -1,4 +1,5 @@
 ﻿using System;
+using BetterSpecialCustomers.QuestUtils.GenericUtils;
 using MelonLoader;
 using S1API.Entities;               // NPC
 using S1API.Entities.Appearances.AccessoryFields;     // Chest, Feet, Neck, Head, Hands
@@ -11,7 +12,7 @@ using S1API.Quests;                 // Quest
 using S1API.Saveables;              // SaveableField
 using UnityEngine;
 
-namespace BetterSpecialCustomers.Quests
+namespace BetterSpecialCustomers.Quests.Businessmen
 {
     // Johnny Smith's job: an auditor with a strict daily routine. The shared rules (roll, start, reward, reset) are in
     // JobController; this file holds only what is specific to the businessmen.
@@ -79,7 +80,7 @@ namespace BetterSpecialCustomers.Quests
             base.OnCreated();
             Appearance.Build();
             _instance = this;
-            Melon<Core>.Logger.Msg("[quest] the auditor NPC was created");
+            ModLog.Debug("[quest] the auditor NPC was created");
             OnDeath += AuditQuest.Job.OnObjectiveDone;
             Refresh();
         }
@@ -172,7 +173,7 @@ namespace BetterSpecialCustomers.Quests
                 AppearanceUtil.Wear<Hands>(Appearance, Color.white, "polex");
 
             AppearanceUtil.ApplyNow(Appearance);
-            if (ModConfig.DebugMode.Value) AppearanceUtil.LogWornObjects(NpcId); // what actually ended up on him
+            if (ModLog.Enabled) AppearanceUtil.LogWornObjects(NpcId); // what actually ended up on him
         }
     }
 
@@ -182,7 +183,8 @@ namespace BetterSpecialCustomers.Quests
         {
             QuestIdPrefix = "businessmen_audit_quest",
             RewardLogLabel = "Johnny's audit job",
-            CashReward = () => ModConfig.BusinessmenCashReward.Value,
+            CashReward = () => ModConfig.TheAuditCashReward.Value,
+            XpReward = () => ModConfig.TheAuditXpReward.Value,
             GetSave = () => BusinessmenQuestSave.Instance?.Data,
             PickName = Auditor.PickName,
             RefreshTarget = Auditor.Refresh,

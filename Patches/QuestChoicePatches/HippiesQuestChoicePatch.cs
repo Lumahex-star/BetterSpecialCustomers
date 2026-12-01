@@ -1,12 +1,17 @@
 using HarmonyLib;
-using BetterSpecialCustomers.Quests;
+using BetterSpecialCustomers.QuestUtils.GenericUtils; // JobLines
+using BetterSpecialCustomers.Quests.Hippies;
+using BetterSpecialCustomers.Patches.DialoguePatches;
+
+
+
 #if MONO
 using ScheduleOne.NPCs;
 #elif IL2CPP
 using Il2CppScheduleOne.NPCs;
 #endif
 
-namespace BetterSpecialCustomers.Patches
+namespace BetterSpecialCustomers.Patches.QuestChoicePatches
 {
     // Krystal Bird's quest dialogue (see JobDialogue).
     [HarmonyPatch(typeof(SpecialCustomerLeader), nameof(SpecialCustomerLeader.SetCustomerData))]
@@ -18,7 +23,7 @@ namespace BetterSpecialCustomers.Patches
             AskText = "Can I do anything for the group?",
             HandInText = "Your shrooms have been delivered.",
             AskSeconds = 8f,
-            Job = HippiesQuest.Job,
+            Job = SpecialDelivery.Job,
             Lines = new JobLines
             {
                 OfferLine = _ => "Oh, bless you. I've pressed a brick of my special caps for a friend, and we can't be seen with it. " +

@@ -8,6 +8,7 @@ using S1API.Leveling;               // LevelManager
 using S1API.Money;                  // Money
 using S1API.Quests;                 // Quest
 using UnityEngine;
+
 #if MONO
 using GameNPC = ScheduleOne.NPCs.NPC;
 using GameBuilding = ScheduleOne.Map.NPCEnterableBuilding;
@@ -26,7 +27,7 @@ using GameAvatarObject = Il2CppScheduleOne.Core.Avatar.AvatarObject;
 using GameAvatarObjectLibrary = Il2CppScheduleOne.Avatar.AvatarObjectLibrary;
 #endif
 
-namespace BetterSpecialCustomers.Quests
+namespace BetterSpecialCustomers.QuestUtils.GenericUtils
 {
     // Everything the "kill a target for a group leader" jobs need to remember. Each group stores one of these inside
     // its own Saveable (see BikersQuestSave / BusinessmenQuestSave); S1API saves it as JSON.
@@ -66,6 +67,7 @@ namespace BetterSpecialCustomers.Quests
         public string QuestIdPrefix;
         public string RewardLogLabel;                 // e.g. "Diesel's informant job"
         public Func<int> CashReward;                  // optional: the job's cash reward setting (none if null)
+        public Func<int> XpReward;                    // XP awarded upon completion (none if null)
         public Action GrantExtraReward;               // optional: e.g. hand the player items
 
         public Func<JobSaveData> GetSave;             // null until the save has loaded
@@ -183,7 +185,7 @@ namespace BetterSpecialCustomers.Quests
             }
             if (_quest == null) { Melon<Core>.Logger.Error("[quest] could not create the quest"); return; }
             _def.RefreshTarget();
-            Melon<Core>.Logger.Msg("[quest] created; S1API sets up its entries and begins it on the next frame");
+            ModLog.Debug("[quest] created; S1API sets up its entries and begins it on the next frame");
         }
 
         // Called when the job's task is done (the target died, the package arrived): every entry but the last is
@@ -196,7 +198,7 @@ namespace BetterSpecialCustomers.Quests
             int last = _quest.QuestEntries.Count - 1;
             for (int i = 0; i < last; i++) _quest.QuestEntries[i].Complete();
             if (last > 0) _quest.QuestEntries[last].Begin();
-            Melon<Core>.Logger.Msg("[quest] task done, report back to the leader");
+            ModLog.Debug("[quest] task done, report back to the leader");
         }
 
         // Called from the leader's hand-in dialogue option.
@@ -220,17 +222,17 @@ namespace BetterSpecialCustomers.Quests
             save.Failed = true;
             _quest?.Cancel();
             _def.RefreshTarget();
-            Melon<Core>.Logger.Msg($"[quest] {_def.RewardLogLabel} failed");
+            ModLog.Debug($"[quest] {_def.RewardLogLabel} failed");
         }
 
         private void HandleComplete()
         {
             int cash = _def.CashReward?.Invoke() ?? 0;
-            int xp = ModConfig.JobXpReward.Value;
+            int xp = _def.XpReward?.Invoke() ?? 0;
             if (cash > 0) Money.ChangeCashBalance(cash, true, true);
             LevelManager.AddXP(xp);
             _def.GrantExtraReward?.Invoke();
-            Melon<Core>.Logger.Msg($"[quest] paid ${cash}, {xp} XP");
+            ModLog.Debug($"[quest] paid ${cash}, {xp} XP");
 
             string group = Save?.GroupId;
             if (!string.IsNullOrEmpty(group))
@@ -264,7 +266,7 @@ namespace BetterSpecialCustomers.Quests
                 var save = job.Save;
                 if (save == null || !string.Equals(save.GroupId, groupId, StringComparison.OrdinalIgnoreCase)) continue;
                 job.ResetRun();
-                Melon<Core>.Logger.Msg($"[quest] {groupId} left, their job can be taken again next visit");
+                ModLog.Debug($"[quest] {groupId} left, their job can be taken again next visit");
             }
         }
     }
@@ -352,9 +354,9 @@ namespace BetterSpecialCustomers.Quests
         public static void LogBuildings()
         {
             var all = UnityEngine.Object.FindObjectsOfType<GameBuilding>(true);
-            Melon<Core>.Logger.Msg($"[quest] {all.Length} enterable buildings:");
+            ModLog.Debug($"[quest] {all.Length} enterable buildings:");
             foreach (var b in all)
-                if (b != null) Melon<Core>.Logger.Msg($"[quest]   '{b.BuildingName}' (doors: {b.Doors.Length})");
+                if (b != null) ModLog.Debug($"[quest]   '{b.BuildingName}' (doors: {b.Doors.Length})");
         }
 
         public static bool IsInBuilding(string npcId)
@@ -382,7 +384,7 @@ namespace BetterSpecialCustomers.Quests
             if (npc.CurrentBuilding == building) return;
             if (npc.isInBuilding) npc.ExitBuilding();
             npc.EnterBuilding(null, building.GUID.ToString(), 0);
-            Melon<Core>.Logger.Msg($"[quest] '{npcId}' is now hidden in '{buildingName}'");
+            ModLog.Debug($"[quest] '{npcId}' is now hidden in '{buildingName}'");
         }
 
         public static void LeaveBuilding(string npcId)
@@ -488,7 +490,7 @@ namespace BetterSpecialCustomers.Quests
                 if (CanResolve(path))
                 {
                     appearance.WithAccessoryLayer<T>(path, color);
-                    if (ModConfig.DebugMode.Value) Melon<Core>.Logger.Msg($"[quest] outfit accessory added: {path}");
+                    ModLog.Debug($"[quest] outfit accessory added: {path}");
                     return true;
                 }
                 WarnOnce(path, $"[quest] outfit path not found: {path}");
@@ -505,7 +507,7 @@ namespace BetterSpecialCustomers.Quests
                 if (CanResolve(path))
                 {
                     appearance.WithBodyLayer<T>(path, color);
-                    if (ModConfig.DebugMode.Value) Melon<Core>.Logger.Msg($"[quest] outfit layer added: {path}");
+                    ModLog.Debug($"[quest] outfit layer added: {path}");
                     return true;
                 }
                 WarnOnce(path, $"[quest] outfit layer not found: {path}");
@@ -522,7 +524,7 @@ namespace BetterSpecialCustomers.Quests
                 if (CanResolve(path))
                 {
                     appearance.WithFaceLayer<T>(path, color);
-                    if (ModConfig.DebugMode.Value) Melon<Core>.Logger.Msg($"[quest] outfit face layer added: {path}");
+                    ModLog.Debug($"[quest] outfit face layer added: {path}");
                     return true;
                 }
                 WarnOnce(path, $"[quest] outfit face layer not found: {path}");
@@ -537,7 +539,7 @@ namespace BetterSpecialCustomers.Quests
             if (Warned.Add(key)) Melon<Core>.Logger.Warning(message);
         }
 
-        // ---- Debug aids (debug mode only) ----
+        // ---- Debug aids (only used with the DebugLogging setting on) ----
 
         // Logs the id of every outfit item in the game, so guessed paths can be swapped for real ones.
         public static void LogAllAvatarObjects()
@@ -546,11 +548,11 @@ namespace BetterSpecialCustomers.Quests
             {
                 var all = GameAvatarObjectLibrary.GetAllAvatarObjects();
                 if (all == null) { Melon<Core>.Logger.Warning("[quest] the outfit library returned nothing"); return; }
-                Melon<Core>.Logger.Msg($"[quest] {all.Count} outfit items in the game:");
+                ModLog.Debug($"[quest] {all.Count} outfit items in the game:");
                 for (int i = 0; i < all.Count; i++)
                 {
                     var obj = all[i];
-                    if (obj != null) Melon<Core>.Logger.Msg($"[quest]   item '{obj.Id}' ({obj.PrimaryType})");
+                    if (obj != null) ModLog.Debug($"[quest]   item '{obj.Id}' ({obj.PrimaryType})");
                 }
             }
             catch (Exception ex)
@@ -568,9 +570,9 @@ namespace BetterSpecialCustomers.Quests
                 var avatar = npc?.Avatar;
                 if (avatar == null) { Melon<Core>.Logger.Warning($"[quest] no avatar found for '{npcId}'"); return; }
                 var objects = avatar.GetComponentsInChildren<GameAvatarObject>(true);
-                Melon<Core>.Logger.Msg($"[quest] '{npcId}' is wearing {objects.Length} outfit items:");
+                ModLog.Debug($"[quest] '{npcId}' is wearing {objects.Length} outfit items:");
                 foreach (var obj in objects)
-                    if (obj != null) Melon<Core>.Logger.Msg($"[quest]   worn '{obj.Id}' ({obj.PrimaryType})");
+                    if (obj != null) ModLog.Debug($"[quest]   worn '{obj.Id}' ({obj.PrimaryType})");
             }
             catch (Exception ex)
             {

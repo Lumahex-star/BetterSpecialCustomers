@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using BetterSpecialCustomers.QuestUtils.GenericUtils;
+using BetterSpecialCustomers.QuestUtils.HippiesUtils;
 using BetterSpecialCustomers.Relationships;
 using MelonLoader;
 using S1API.GameTime;               // TimeManager
@@ -13,7 +15,7 @@ using GameDeadDrop = ScheduleOne.Economy.DeadDrop;
 using GameDeadDrop = Il2CppScheduleOne.Economy.DeadDrop;
 #endif
 
-namespace BetterSpecialCustomers.Quests
+namespace BetterSpecialCustomers.Quests.Hippies
 {
     // Krystal Bird's job: a brick of her shrooms (see KrystalsShrooms) to carry from one dead drop to another. The shared
     // rules (roll, start, reward, reset) are in JobController. There is no target NPC; progress is read from what is in
@@ -68,8 +70,8 @@ namespace BetterSpecialCustomers.Quests
         {
             new KeyValuePair<string, int>("extralonglifesoil", 3),
             new KeyValuePair<string, int>("speedgrow", 3),
-            new KeyValuePair<string, int>("pgr", 1),
-            new KeyValuePair<string, int>("fertilizer", 1),
+            new KeyValuePair<string, int>("pgr", 3),
+            new KeyValuePair<string, int>("fertilizer", 3),
         };
 
         // The drops must be at least this far apart, so it is a proper delivery.
@@ -162,7 +164,7 @@ namespace BetterSpecialCustomers.Quests
             run.Package = PackageItemId;
             run.Placed = true;
             run.PickedUp = false;
-            Melon<Core>.Logger.Msg($"[quest] package placed at '{run.FromName}', to be delivered to '{run.ToName}'");
+            ModLog.Debug($"[quest] package placed at '{run.FromName}', to be delivered to '{run.ToName}'");
         }
 
         // A run saved by an older version carries a bandana. Swap it for a brick in the same first drop, so the brick
@@ -180,7 +182,7 @@ namespace BetterSpecialCustomers.Quests
             run.Package = PackageItemId;
             run.PickedUp = false;
             run.Delivered = false;
-            Melon<Core>.Logger.Msg($"[quest] swapped an older run's package for a brick at '{run.FromName}'");
+            ModLog.Debug($"[quest] swapped an older run's package for a brick at '{run.FromName}'");
         }
 
         // The brick has been picked up and isn't in either drop.
@@ -225,7 +227,7 @@ namespace BetterSpecialCustomers.Quests
                 MigrateLegacyRun(run);
                 if (run.Package != PackageItemId) return;
 
-                var job = HippiesQuest.Job;
+                var job = SpecialDelivery.Job;
                 if (!run.PickedUp)
                 {
                     var from = FindDrop(run.FromGuid);
@@ -238,7 +240,7 @@ namespace BetterSpecialCustomers.Quests
                         entries[0].Complete();
                         entries[1].Begin();
                     }
-                    Melon<Core>.Logger.Msg("[quest] package picked up");
+                    ModLog.Debug("[quest] package picked up");
                 }
 
                 var to = FindDrop(run.ToGuid);
@@ -253,12 +255,12 @@ namespace BetterSpecialCustomers.Quests
                 if (TimeManager.ElapsedDays - run.PickedUpDay < DeadlineDays) return;
                 if (IsMissing(run))
                 {
-                    Melon<Core>.Logger.Msg("[quest] deadline passed, the brick was stolen");
+                    ModLog.Debug("[quest] deadline passed, the brick was stolen");
                     PenalizeTheft(save);
                 }
                 else
                 {
-                    Melon<Core>.Logger.Msg("[quest] deadline passed, the brick was put back undelivered");
+                    ModLog.Debug("[quest] deadline passed, the brick was put back undelivered");
                 }
                 job.Fail();
             }
@@ -272,18 +274,19 @@ namespace BetterSpecialCustomers.Quests
         public static void GiveSupplies() => RewardUtil.GiveItems(Supplies);
     }
 
-    public class HippiesQuest : Quest
+    public class SpecialDelivery : Quest
     {
         internal static readonly JobController Job = new JobController(new JobDefinition
         {
             QuestIdPrefix = "hippies_package_quest",
             RewardLogLabel = "Krystal's package job",
             // no CashReward: the hippies pay in grow supplies, not money
+            XpReward = () => ModConfig.SpecialDeliveryXpReward.Value,
             GetSave = () => HippiesQuestSave.Instance?.Data,
             PickName = () => string.Empty,         // no target to name
             RefreshTarget = HippiesTask.Refresh,
             GrantExtraReward = HippiesTask.GiveSupplies,
-            CreateQuest = id => QuestManager.CreateQuest<HippiesQuest>(id),
+            CreateQuest = id => QuestManager.CreateQuest<SpecialDelivery>(id),
         });
 
         protected override string Title => "Special Delivery";

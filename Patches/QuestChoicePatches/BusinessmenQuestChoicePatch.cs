@@ -1,12 +1,17 @@
 using HarmonyLib;
-using BetterSpecialCustomers.Quests;
+using BetterSpecialCustomers.QuestUtils.GenericUtils; // JobLines
+using BetterSpecialCustomers.Quests.Businessmen;
+using BetterSpecialCustomers.Patches.DialoguePatches;
+
+
+
 #if MONO
 using ScheduleOne.NPCs;
 #elif IL2CPP
 using Il2CppScheduleOne.NPCs;
 #endif
 
-namespace BetterSpecialCustomers.Patches
+namespace BetterSpecialCustomers.Patches.QuestChoicePatches
 {
     // Johnny Smith's quest dialogue (see JobDialogue).
     [HarmonyPatch(typeof(SpecialCustomerLeader), nameof(SpecialCustomerLeader.SetCustomerData))]

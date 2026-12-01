@@ -1,5 +1,8 @@
 using HarmonyLib;
-using BetterSpecialCustomers.Quests;
+using BetterSpecialCustomers.Quests.PartyBus;
+
+
+
 #if MONO
 using ScheduleOne.Dialogue;
 using ScheduleOne.NPCs;
@@ -12,7 +15,7 @@ using Il2CppScheduleOne.NPCs.Schedules;
 using Il2CppScheduleOne.Police;
 #endif
 
-namespace BetterSpecialCustomers.Patches
+namespace BetterSpecialCustomers.Patches.DialoguePatches
 {
     // Adds the "The Party Bus is in town" option to ordinary NPCs, for Chad Chaddington's spread-the-word job.
     // Every NPC has its own DialogueController; we add our option when each one starts up.

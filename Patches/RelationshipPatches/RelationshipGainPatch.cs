@@ -1,6 +1,7 @@
 using HarmonyLib;
 using BetterSpecialCustomers.Diagnostics;
 using BetterSpecialCustomers.Relationships;
+
 #if MONO
 using ScheduleOne.DevUtilities;
 using ScheduleOne.Levelling;
@@ -13,7 +14,7 @@ using Il2CppScheduleOne.NPCs;
 using Il2CppScheduleOne.SpecialCustomers;
 #endif
 
-namespace BetterSpecialCustomers.Patches;
+namespace BetterSpecialCustomers.Patches.RelationshipPatches;
 
 // When the player finishes a sale to a Special Customer group, tell GroupRelationships how many units were
 // sold and what the group's buy limit is. It adds the sales up over the visit and gives the relationship
