@@ -63,10 +63,11 @@ A shroom product only Krystal has, and the package in the hippies' job.
 The bikers' and businessmen's jobs involve violence against NPCs. The targets are new characters made for the jobs, with a random name and look each time.
 
 ### Settings
-Your mod manager's config editor (r2modman, Gale, Thunderstore Mod Manager) shows two sections, or edit `UserData/MelonPreferences.cfg` by hand with the game closed. They appear after you've started the game once with the mod. Restart the game after changing them.
+Your mod manager's config editor (r2modman, Gale, Thunderstore Mod Manager) shows three sections, or edit `UserData/MelonPreferences.cfg` by hand with the game closed. They appear after you've started the game once with the mod. Restart the game after changing them.
 
 - **Buy Limits & Relationships:** max buy quantity (200), starting relationship (2.5), buy multiplier at relationship 0 and 5 (x0.5 and x1.5), relationship gained per visit (0.5), share of the limit you must sell for it (75%), penalties for punching, aiming at, pickpocketing and killing customers (0.25, 0.25, 0.25, 1.0) and their cooldown (20 seconds).
-- **Quests:** chance a leader has a job (50%), relationship reward (0.5), cash and XP for each job (Loose Lips $5,000 and 100 XP, Club Brawl $7,500 and 200 XP, The Audit $5,000 and 100 XP, Special Delivery 100 XP, Spread the Word $2,500 and 100 XP), and a debug mode.
+- **Quests:** chance a leader has a job (50%), relationship reward (0.5), cash and XP for each job (Loose Lips $5,000 and 100 XP, Club Brawl $7,500 and 200 XP, The Audit $5,000 and 100 XP, Special Delivery 100 XP, Spread the Word $2,500 and 100 XP), and a debug mode that guarantees jobs.
+- **Debug:** detailed logging (off). Turn it on to see what the mod is doing in the log.
 
 ---
 
@@ -96,7 +97,7 @@ Your mod manager's config editor (r2modman, Gale, Thunderstore Mod Manager) show
 
 ## Reporting problems
 
-Please include your `MelonLoader/Latest.log` and say whether you use the Mono or IL2CPP version. Lines starting with `[BetterSpecialCustomers]`, `[quest]` and `[shrooms]` are the useful ones.
+Please turn on **Detailed logging** (the `DebugLogging` setting in the Debug section), play until the problem happens, then include your `MelonLoader/Latest.log` and say whether you use the Mono or IL2CPP version. Lines starting with `[BetterSpecialCustomers]`, `[quest]` and `[shrooms]` are the useful ones. Warnings and errors are always logged, even with detailed logging off.
 
 ## Credits
 

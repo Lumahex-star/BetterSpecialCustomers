@@ -152,7 +152,7 @@ namespace BetterSpecialCustomers.QuestUtils.BikerUtils
             if (!All.Contains(this)) All.Add(this);
 
             Park(); // out of sight until a brawl needs him
-            Melon<Core>.Logger.Msg($"[quest] rival biker '{NpcId}' was created");
+            ModLog.Debug($"[quest] rival biker '{NpcId}' was created");
         }
 
         // Brings him into the world at a position: alive, named, dressed and armed (weapon: see PickWeapons).
@@ -169,7 +169,7 @@ namespace BetterSpecialCustomers.QuestUtils.BikerUtils
             FightBackWhenThreatened();
 
             Position = position;         // move him to the ambush point
-            if (ModConfig.DebugMode.Value) Melon<Core>.Logger.Msg($"[quest] rival '{NpcId}' is {name}, fighting with {WeaponName(weapon)}");
+            ModLog.Debug($"[quest] rival '{NpcId}' is {name}, fighting with {WeaponName(weapon)}");
         }
 
         // Being aimed at, or hearing gunshots or explosions, makes him fight instead of running away or calling the

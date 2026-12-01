@@ -119,7 +119,7 @@ namespace BetterSpecialCustomers.QuestUtils.HippiesUtils
                     .Build();
 
                 ConsoleItemAliases.Register("cosmiccaps", ProductId); // "give cosmiccaps" in the console, for testing
-                Melon<Core>.Logger.Msg($"[shrooms] registered '{ProductId}' (look borrowed from '{template.ID}')");
+                ModLog.Debug($"[shrooms] registered '{ProductId}' (look borrowed from '{template.ID}')");
             }
             catch (Exception ex)
             {

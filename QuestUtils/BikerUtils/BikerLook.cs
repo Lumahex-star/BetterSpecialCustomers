@@ -12,7 +12,7 @@ namespace BetterSpecialCustomers.QuestUtils.BikerUtils
     // gloves, a chain). Used by the informant and the Club Brawl rivals, so every biker looks different.
     // Hair, face and outfit items are named by their ids in the game's outfit library (AvatarObjectLibrary), which
     // S1API looks up directly. The old asset paths in S1API's lists no longer resolve in the current game. Turn on
-    // debug mode to log every id. "Worn" items go in the outfit (accessory layers), "Natural" ones (hair, faces,
+    // the DebugLogging setting to log every id. "Worn" items go in the outfit (accessory layers), "Natural" ones (hair, faces,
     // tattoos, bandanas) on the body (face/body layers).
     internal static class BikerLook
     {

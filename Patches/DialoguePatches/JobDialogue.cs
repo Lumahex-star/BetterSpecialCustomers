@@ -56,7 +56,7 @@ namespace BetterSpecialCustomers.Patches.DialoguePatches
             if (AltJob != null)
                 DialogueChoiceUtil.Add(controller, AltHandInText, () => leader.ID == LeaderId && AltJob.IsReadyToHandIn(), OnAltHandIn);
 
-            MelonLogger.Msg($"[quest] added the quest choices for leader '{LeaderId}'");
+            ModLog.Debug($"[quest] added the quest choices for leader '{LeaderId}'");
         }
 
         private void OnAltHandIn()
@@ -90,7 +90,7 @@ namespace BetterSpecialCustomers.Patches.DialoguePatches
             }
 
             bool alt = UnityEngine.Random.value < AltChance;
-            MelonLogger.Msg($"[quest] {LeaderId} picked {(alt ? "the second" : "the first")} job this visit");
+            ModLog.Debug($"[quest] {LeaderId} picked {(alt ? "the second" : "the first")} job this visit");
             return alt ? (AltJob, AltLines) : (Job, Lines);
         }
 

@@ -951,6 +951,7 @@
 		<Compile Include="Core.cs" />
 		<Compile Include="Diagnostics\PatchDiagnostics.cs" />
 		<Compile Include="ModConfig.cs" />
+		<Compile Include="ModLog.cs" />
 		<Compile Include="Patches\QuestChoicePatches\BikersQuestChoicePatch.cs" />
 		<Compile Include="Patches\QuestChoicePatches\BusinessmenQuestChoicePatch.cs" />
 		<Compile Include="Patches\BuyLimitPatches\BuyLimitFieldSync.cs" />

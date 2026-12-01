@@ -85,7 +85,7 @@ namespace BetterSpecialCustomers.Patches.MiscPatches
     [HarmonyPatch(typeof(AvatarEmotionManager), nameof(AvatarEmotionManager.AddEmotionOverride))]
     internal static class QuestFighterEmotionPatch
     {
-        // Parts of emotion names that mean fear. (In debug mode every emotion our fighters get is logged, so this
+        // Parts of emotion names that mean fear. (With DebugLogging on, every emotion our fighters get is logged, so this
         // list can be checked against the game's real names.)
         private static readonly string[] FearWords = { "scared", "fear", "terrif", "panic", "concern", "worr" };
 
@@ -106,8 +106,7 @@ namespace BetterSpecialCustomers.Patches.MiscPatches
                 var npc = __instance.GetComponentInParent<GameNPC>();
                 if (npc == null || !QuestFighterResponsesPatch.IsQuestFighter(npc.ID)) return true; // not ours: as normal
 
-                if (ModConfig.DebugMode.Value)
-                    Melon<Core>.Logger.Msg($"[quest] {npc.ID} emotion '{emotionName}' ({overrideLabel})");
+                ModLog.Debug($"[quest] {npc.ID} emotion '{emotionName}' ({overrideLabel})");
 
                 if (!IsFearful(emotionName)) return true; // not a scared face: as normal
 

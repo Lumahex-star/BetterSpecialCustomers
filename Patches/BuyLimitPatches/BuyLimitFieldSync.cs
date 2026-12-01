@@ -120,7 +120,7 @@ internal static class BuyLimitFieldSync
             MaxQuantity.Set(data, top);
 
             if (PatchDiagnostics.Enabled)
-                Melon<Core>.Logger.Msg(
+                ModLog.Debug(
                     $"[diag] BuyLimitFieldSync [{groupId}]: base {originalBase} -> {baseQuantity}, perRank {oldPerRank} -> {perRank}, max {oldMax} -> {top} " +
                     $"(relationship x{GroupRelationships.GetMultiplier(groupId):0.00}; Kingpin limit = {Math.Min(baseQuantity + perRank * topRank, top)})");
         }

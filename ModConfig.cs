@@ -15,6 +15,9 @@ namespace BetterSpecialCustomers
         private static readonly MelonPreferences_Category Quests =
             MelonPreferences.CreateCategory("BetterSpecialCustomers_Quests", "Better Special Customers: Quests");
 
+        private static readonly MelonPreferences_Category Debug =
+            MelonPreferences.CreateCategory("BetterSpecialCustomers_Debug", "Better Special Customers: Debug");
+
         // ---- Buy limits & relationships ----
 
         public static readonly MelonPreferences_Entry<int> MaxBuyQuantity = Relationships.CreateEntry(
@@ -134,11 +137,19 @@ namespace BetterSpecialCustomers
             "DebugMode", false, "Quest debug mode",
             "For testing: leaders always have a job, and you can repeat a job as often as you like within one visit.");
 
+        // ---- Debug ----
+
+        public static readonly MelonPreferences_Entry<bool> DebugLogging = Debug.CreateEntry(
+            "DebugLogging", false, "Detailed logging",
+            "Writes step-by-step messages to MelonLoader/Latest.log (what the quests, relationships and patches are doing). " +
+            "Turn it on when you're reporting a problem. Warnings and errors are always written.");
+
         // Creates the settings (and the file entries, so mod managers can show them before the game first quits).
         public static void Init()
         {
             Relationships.SaveToFile(false);
             Quests.SaveToFile(false);
+            Debug.SaveToFile(false);
         }
     }
 }

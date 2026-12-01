@@ -76,7 +76,7 @@ namespace BetterSpecialCustomers.QuestUtils.BikerUtils
                 responses.OnAimedAtByPlayer = Patches.RelationshipPatches.RelationshipLossPatch.AddHandler(responses.OnAimedAtByPlayer, OnProvoked);
                 responses.OnPickpocketFailed = Patches.RelationshipPatches.RelationshipLossPatch.AddHandler(responses.OnPickpocketFailed, OnProvoked);
 #endif
-                Melon<Core>.Logger.Msg("[quest] the informant will fight back when provoked");
+                ModLog.Debug("[quest] the informant will fight back when provoked");
             }
             catch (Exception ex)
             {
@@ -90,7 +90,7 @@ namespace BetterSpecialCustomers.QuestUtils.BikerUtils
             string weapon = WeaponForRank();
             if (informant.CombatBehaviour.DefaultWeaponAssetPath == weapon) return;
             informant.CombatBehaviour.DefaultWeaponAssetPath = weapon;
-            if (ModConfig.DebugMode.Value) Melon<Core>.Logger.Msg($"[quest] the informant is armed with {weapon}");
+            ModLog.Debug($"[quest] the informant is armed with {weapon}");
         }
 
         // Called by QuestFighterResponsesPatch when he's hit, instead of the game's civilian "cower or flee" reaction.
@@ -111,7 +111,7 @@ namespace BetterSpecialCustomers.QuestUtils.BikerUtils
                 if (combat == null) return;
                 if (combat.Active) return; // already fighting
                 combat.SetTargetAndEnable_Server(attacker.NetworkObject);
-                if (ModConfig.DebugMode.Value) Melon<Core>.Logger.Msg("[quest] the informant was provoked and is attacking");
+                ModLog.Debug("[quest] the informant was provoked and is attacking");
             }
             catch (Exception ex)
             {

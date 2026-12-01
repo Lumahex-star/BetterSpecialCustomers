@@ -129,7 +129,7 @@ namespace BetterSpecialCustomers.Quests.Bikers
 
                 run.Region = (int)region;
                 run.LocationIndex = UnityEngine.Random.Range(0, spots.Length);
-                Melon<Core>.Logger.Msg($"[quest] club brawl picked {RegionName()}, spot {run.LocationIndex} at {spots[run.LocationIndex].transform.position}");
+                ModLog.Debug($"[quest] club brawl picked {RegionName()}, spot {run.LocationIndex} at {spots[run.LocationIndex].transform.position}");
                 return; // found one, stop looking
             }
 
@@ -200,7 +200,7 @@ namespace BetterSpecialCustomers.Quests.Bikers
 
             _fighting = false;
             run.Spawned = true;
-            Melon<Core>.Logger.Msg($"[quest] club brawl: {_rivals.Count} rivals gathered in {RegionName()}");
+            ModLog.Debug($"[quest] club brawl: {_rivals.Count} rivals gathered in {RegionName()}");
         }
 
         // Has the gang been provoked? The player came close, or picked a fight with (or knocked down) one of them.
@@ -244,7 +244,7 @@ namespace BetterSpecialCustomers.Quests.Bikers
                         _fighting = true;
                         foreach (var rival in _rivals)
                             if (!rival.IsDown) rival.Attack(target);
-                        Melon<Core>.Logger.Msg("[quest] club brawl: the rivals are attacking!");
+                        ModLog.Debug("[quest] club brawl: the rivals are attacking!");
                     }
                     return;
                 }
@@ -256,13 +256,13 @@ namespace BetterSpecialCustomers.Quests.Bikers
                     var target = NearestPlayer(rival.Position);
                     if (target == null) continue;
                     rival.Attack(target);
-                    if (ModConfig.DebugMode.Value) Melon<Core>.Logger.Msg($"[quest] club brawl: sent {rival.FirstName} back into the fight");
+                    ModLog.Debug($"[quest] club brawl: sent {rival.FirstName} back into the fight");
                 }
 
                 // Once every rival is down, the job's done.
                 if (_rivals.Count > 0 && _rivals.TrueForAll(r => r.IsDown))
                 {
-                    Melon<Core>.Logger.Msg("[quest] club brawl: all rivals are down");
+                    ModLog.Debug("[quest] club brawl: all rivals are down");
                     ClubBrawlQuest.Job.OnObjectiveDone();
                 }
             

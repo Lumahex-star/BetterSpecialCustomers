@@ -71,7 +71,7 @@ namespace BetterSpecialCustomers.Quests.PartyBus
             if (accepted) save.Run.Accepted++;
 
             UpdateObjectiveTitle();
-            Melon<Core>.Logger.Msg($"[quest] {npcId} {(accepted ? "accepted" : "turned down")} the invite ({save.Run.Accepted}/{PeopleNeeded})");
+            ModLog.Debug($"[quest] {npcId} {(accepted ? "accepted" : "turned down")} the invite ({save.Run.Accepted}/{PeopleNeeded})");
 
             if (save.Run.Accepted >= PeopleNeeded) SpreadTheWord.Job.OnObjectiveDone();
             return accepted;

@@ -40,7 +40,7 @@ namespace BetterSpecialCustomers.Quests.Bikers
     {
         private const string NpcId = "bikers_informant";
         // Where he can hide. One is picked at random each run. Names must match the game's building names exactly
-        // (turn on debug mode to log them all); names that aren't found, or have no door, are skipped.
+        // (turn on the DebugLogging setting to log them all); names that aren't found, or have no door, are skipped.
         // NOTE: only "The Piss Hut" is confirmed; check the others against the debug log.
         private const string DefaultHideout = "The Piss Hut";
         private static readonly string[] Hideouts =
@@ -92,7 +92,7 @@ namespace BetterSpecialCustomers.Quests.Bikers
                 else Melon<Core>.Logger.Warning($"[quest] informant hideout '{name}' not found (or has no door), skipped");
             }
             string pick = valid.Count > 0 ? valid[UnityEngine.Random.Range(0, valid.Count)] : DefaultHideout;
-            Melon<Core>.Logger.Msg($"[quest] the informant is hiding in '{pick}' this run");
+            ModLog.Debug($"[quest] the informant is hiding in '{pick}' this run");
             return pick;
         }
 
@@ -120,8 +120,8 @@ namespace BetterSpecialCustomers.Quests.Bikers
             base.OnCreated();
             Appearance.Build();
             _instance = this;
-            Melon<Core>.Logger.Msg("[quest] the informant NPC was created");
-            if (ModConfig.DebugMode.Value && !_buildingsLogged)
+            ModLog.Debug("[quest] the informant NPC was created");
+            if (ModLog.Enabled && !_buildingsLogged)
             {
                 _buildingsLogged = true;
                 QuestNpcUtil.LogBuildings(); // helps check the Hideouts list
@@ -200,7 +200,7 @@ namespace BetterSpecialCustomers.Quests.Bikers
         private void ApplyBikerLook()
         {
             BikerLook.Apply(Appearance); // the shared random biker look (BikerLook.cs), also used by the Club Brawl rivals
-            if (ModConfig.DebugMode.Value) AppearanceUtil.LogWornObjects(NpcId); // what actually ended up on him
+            if (ModLog.Enabled) AppearanceUtil.LogWornObjects(NpcId); // what actually ended up on him
         }
     }
 

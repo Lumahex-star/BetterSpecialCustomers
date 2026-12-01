@@ -106,7 +106,7 @@ public static class GroupRelationships
         state.GainedThisVisit = false;
         state.SoldThisVisit = 0;
         state.Applied = state.Current;
-        Melon<Core>.Logger.Msg(
+        ModLog.Debug(
             $"[{groupId}] new visit. Relationship {state.Applied:0.00} ({GetCategory(state.Applied)}) now applies: buy multiplier x{GetMultiplier(groupId):0.00}");
     }
 
@@ -131,7 +131,7 @@ public static class GroupRelationships
         float fraction = state.SoldThisVisit / (float)limit;
         if (fraction < MinFractionOfLimitForGain)
         {
-            Melon<Core>.Logger.Msg(
+            ModLog.Debug(
                 $"[{groupId}] sold {state.SoldThisVisit} so far this visit ({fraction:P0} of their limit of {limit}); need {MinFractionOfLimitForGain:P0} for a relationship gain");
             return;
         }
@@ -139,7 +139,7 @@ public static class GroupRelationships
         state.GainedThisVisit = true;
         float before = state.Current;
         state.Current = Clamp(before + GainPerVisit);
-        Melon<Core>.Logger.Msg(
+        ModLog.Debug(
             $"[{groupId}] relationship {before:0.00} -> {state.Current:0.00} ({GetCategory(state.Current)}). It applies from their next visit; this visit stays at x{GetMultiplier(groupId):0.00}");
     }
     public static void Penalize(string groupId, float amount, string reason)
@@ -147,7 +147,7 @@ public static class GroupRelationships
         State state = GetState(groupId);
         float before = state.Current;
         state.Current = Clamp(before - amount);
-        Melon<Core>.Logger.Msg($"[{groupId}] relationship {before:0.00} -> {state.Current:0.00} ({reason})");
+        ModLog.Debug($"[{groupId}] relationship {before:0.00} -> {state.Current:0.00} ({reason})");
     }
 
     // Immediate bonus (e.g. a completed quest). Like a penalty it changes Current only; it applies from the next visit.
@@ -156,7 +156,7 @@ public static class GroupRelationships
         State state = GetState(groupId);
         float before = state.Current;
         state.Current = Clamp(before + amount);
-        Melon<Core>.Logger.Msg($"[{groupId}] relationship {before:0.00} -> {state.Current:0.00} ({reason})");
+        ModLog.Debug($"[{groupId}] relationship {before:0.00} -> {state.Current:0.00} ({reason})");
     }
 
     // ---- Persistence -------------------------------------------------------------------------------

@@ -80,7 +80,7 @@ namespace BetterSpecialCustomers.Quests.Businessmen
             base.OnCreated();
             Appearance.Build();
             _instance = this;
-            Melon<Core>.Logger.Msg("[quest] the auditor NPC was created");
+            ModLog.Debug("[quest] the auditor NPC was created");
             OnDeath += AuditQuest.Job.OnObjectiveDone;
             Refresh();
         }
@@ -173,7 +173,7 @@ namespace BetterSpecialCustomers.Quests.Businessmen
                 AppearanceUtil.Wear<Hands>(Appearance, Color.white, "polex");
 
             AppearanceUtil.ApplyNow(Appearance);
-            if (ModConfig.DebugMode.Value) AppearanceUtil.LogWornObjects(NpcId); // what actually ended up on him
+            if (ModLog.Enabled) AppearanceUtil.LogWornObjects(NpcId); // what actually ended up on him
         }
     }
 

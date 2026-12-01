@@ -109,6 +109,12 @@ The mod's settings are MelonLoader preferences, kept in `UserData/MelonPreferenc
 | `SpreadTheWordXpReward` | 100 | XP for Spread the Word |
 | `DebugMode` | false | Leaders always have a job, and jobs can be repeated within a visit |
 
+**Better Special Customers: Debug**
+
+| Setting | Default | What it does |
+|---|---|---|
+| `DebugLogging` | false | Writes step-by-step messages to `MelonLoader/Latest.log`. Warnings and errors are always written |
+
 Krystal's shrooms (price, addictiveness, colours, the Cosmic slowdown) and the hippies' job (theft penalty, deadline, grow-supply reward) are not settings yet; they are constants at the top of `QuestUtils/HippiesUtils/KrystalsShrooms.cs` and `Quests/Hippies/SpecialDelivery.cs`. The same goes for Diesel's 75/25 job split (`Patches/BikersQuestChoicePatch.cs`) and the Club Brawl gang size and weapons (`QuestUtils/BikerUtils/RivalBiker.cs`).
 
 ## Requirements
@@ -139,7 +145,8 @@ Replace the `.dll` and update S1API to 3.2.1 or later. Your relationships carry 
 
 - **Multiplayer:** relationships are tracked by the host. Other players' screens (for example the arrival popup) may show the normal, relationship-free number. Every player needs the mod for Krystal's Cosmic Caps to exist on their side.
 - **Quests are new and lightly tested.** In particular the IL2CPP build, multiplayer clients, Club Brawl, and the exact clothing items on the quest NPCs (a missing item is logged and skipped). Fights and Club Brawl's rivals are run by the host.
-- **Debug mode:** turn on the `DebugMode` [setting](#settings) to guarantee a job and repeat it as often as you like within a visit. Diesel then picks between his two jobs fresh each time you ask, and the log shows extra `[quest]` detail (outfit items, rival names and weapons, emotions).
+- **Debug mode:** turn on the `DebugMode` [setting](#settings) to guarantee a job and repeat it as often as you like within a visit. Diesel then picks between his two jobs fresh each time you ask.
+- **Detailed logging:** turn on the `DebugLogging` [setting](#settings) to see what the mod is doing step by step in `MelonLoader/Latest.log`: `[quest]` lines (jobs, outfit items, rival names and weapons, emotions, every building and outfit item in the game), relationship changes, and `[diag]` lines for the patches. It's off by default to keep the log tidy; warnings and errors are always written.
 
 ## Building
 

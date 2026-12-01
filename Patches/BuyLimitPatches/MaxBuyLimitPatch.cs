@@ -44,6 +44,6 @@ public class MaxBuyPatch
     {
         if (!DebugLogging) return;
         string caller = new StackTrace().GetFrame(2)?.GetMethod()?.DeclaringType?.Name ?? "?";
-        Melon<Core>.Logger.Msg($"[{__instance.GroupId}] rank {rank}: {__result} (relationship x{Relationships.GroupRelationships.GetMultiplier(__instance.GroupId):0.00}) (caller: {caller})");
+        ModLog.Debug($"[{__instance.GroupId}] rank {rank}: {__result} (relationship x{Relationships.GroupRelationships.GetMultiplier(__instance.GroupId):0.00}) (caller: {caller})");
     }
 }

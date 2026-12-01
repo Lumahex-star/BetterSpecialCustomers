@@ -17,6 +17,7 @@ Changed: both quest targets are dressed with the current game's outfit items.
 New: each job has its own XP reward setting, and Club Brawl has its own cash reward setting.
 Changed: the hippies' Special Delivery reward now includes 3 PGR and 3 Fertilizer (was 1 of each).
 Changed: the quest reward settings were renamed after their jobs (for example BikersCashReward is now LooseLipsCashReward), and the shared JobXpReward is replaced by one XP setting per job. If you changed these, set them again.
+New: a Detailed logging setting (DebugLogging, in a new Debug section). The mod's step-by-step log messages are now off by default, so the log stays tidy; warnings and errors are always written. Quest debug mode no longer adds extra log lines.
 Note: finish any open job before updating to 1.2.0. A job that's open when you update can't be picked up again, and is dropped when that group leaves town.
 
 ## 1.1.0

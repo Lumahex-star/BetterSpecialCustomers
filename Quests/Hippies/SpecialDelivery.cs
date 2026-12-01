@@ -164,7 +164,7 @@ namespace BetterSpecialCustomers.Quests.Hippies
             run.Package = PackageItemId;
             run.Placed = true;
             run.PickedUp = false;
-            Melon<Core>.Logger.Msg($"[quest] package placed at '{run.FromName}', to be delivered to '{run.ToName}'");
+            ModLog.Debug($"[quest] package placed at '{run.FromName}', to be delivered to '{run.ToName}'");
         }
 
         // A run saved by an older version carries a bandana. Swap it for a brick in the same first drop, so the brick
@@ -182,7 +182,7 @@ namespace BetterSpecialCustomers.Quests.Hippies
             run.Package = PackageItemId;
             run.PickedUp = false;
             run.Delivered = false;
-            Melon<Core>.Logger.Msg($"[quest] swapped an older run's package for a brick at '{run.FromName}'");
+            ModLog.Debug($"[quest] swapped an older run's package for a brick at '{run.FromName}'");
         }
 
         // The brick has been picked up and isn't in either drop.
@@ -240,7 +240,7 @@ namespace BetterSpecialCustomers.Quests.Hippies
                         entries[0].Complete();
                         entries[1].Begin();
                     }
-                    Melon<Core>.Logger.Msg("[quest] package picked up");
+                    ModLog.Debug("[quest] package picked up");
                 }
 
                 var to = FindDrop(run.ToGuid);
@@ -255,12 +255,12 @@ namespace BetterSpecialCustomers.Quests.Hippies
                 if (TimeManager.ElapsedDays - run.PickedUpDay < DeadlineDays) return;
                 if (IsMissing(run))
                 {
-                    Melon<Core>.Logger.Msg("[quest] deadline passed, the brick was stolen");
+                    ModLog.Debug("[quest] deadline passed, the brick was stolen");
                     PenalizeTheft(save);
                 }
                 else
                 {
-                    Melon<Core>.Logger.Msg("[quest] deadline passed, the brick was put back undelivered");
+                    ModLog.Debug("[quest] deadline passed, the brick was put back undelivered");
                 }
                 job.Fail();
             }

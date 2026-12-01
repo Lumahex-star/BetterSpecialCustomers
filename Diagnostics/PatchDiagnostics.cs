@@ -23,7 +23,8 @@ namespace BetterSpecialCustomers.Diagnostics;
 /// </summary>
 public static class PatchDiagnostics
 {
-    public static readonly bool Enabled = false;
+    // Follows the DebugLogging setting, so the [diag] lines only appear when detailed logging is on.
+    public static bool Enabled => ModLog.Enabled;
 
     private static readonly HashSet<string> Seen = new HashSet<string>();
 
@@ -32,7 +33,7 @@ public static class PatchDiagnostics
     {
         if (!Enabled || !Seen.Add(patchName))
             return;
-        Melon<Core>.Logger.Msg($"[diag] first call: {patchName} (the game DID call this patch)");
+        ModLog.Debug($"[diag] first call: {patchName} (the game DID call this patch)");
     }
 
     /// <summary>Applies every [HarmonyPatch] class in this mod ONE AT A TIME, so one failure can't stop the rest.</summary>
@@ -50,7 +51,7 @@ public static class PatchDiagnostics
                 harmony.CreateClassProcessor(type).Patch();
                 ok++;
                 if (Enabled)
-                    Melon<Core>.Logger.Msg($"[diag] Patch OK:     {type.Name}");
+                    ModLog.Debug($"[diag] Patch OK:     {type.Name}");
             }
             catch (Exception ex)
             {
@@ -63,7 +64,7 @@ public static class PatchDiagnostics
                 Melon<Core>.Logger.Error($"[diag] Patch FAILED: {type.Name} -> {inner.GetType().Name}: {inner.Message}");
             }
         }
-        Melon<Core>.Logger.Msg($"[diag] Patches applied: {ok} ok, {failed} failed.");
+        ModLog.Debug($"[diag] Patches applied: {ok} ok, {failed} failed.");
     }
 
     /// <summary>Logs what the game types actually look like in this build (IL2CPP wrappers can differ from Mono).</summary>
@@ -77,7 +78,7 @@ public static class PatchDiagnostics
 #else
         const string flavor = "MONO";
 #endif
-        Melon<Core>.Logger.Msg($"[diag] Build: {flavor}. Harmony {typeof(HarmonyLib.Harmony).Assembly.GetName().Version}");
+        ModLog.Debug($"[diag] Build: {flavor}. Harmony {typeof(HarmonyLib.Harmony).Assembly.GetName().Version}");
 
         ProbeMethod(typeof(SpecialCustomerData), "GetBuyQuantityForPlayerRank");
         ProbeMethod(typeof(SpecialCustomerManager), "DealCompleted_Client");
@@ -103,7 +104,7 @@ public static class PatchDiagnostics
         if (matches.Length == 0)
             Melon<Core>.Logger.Warning($"[diag] Probe: {type.Name} has NO member containing '{namePart}'.");
         foreach (MemberInfo m in matches)
-            Melon<Core>.Logger.Msg($"[diag] Probe: {type.Name}.{m.Name} is a {m.MemberType}");
+            ModLog.Debug($"[diag] Probe: {type.Name}.{m.Name} is a {m.MemberType}");
     }
 
     private static void ProbeMethod(Type type, string name)
@@ -112,7 +113,7 @@ public static class PatchDiagnostics
         if (method == null)
             Melon<Core>.Logger.Warning($"[diag] Probe: {type.Name}.{name} NOT FOUND");
         else
-            Melon<Core>.Logger.Msg($"[diag] Probe: {type.Name}.{name} found ({(method.IsPublic ? "public" : "non-public")})");
+            ModLog.Debug($"[diag] Probe: {type.Name}.{name} found ({(method.IsPublic ? "public" : "non-public")})");
     }
 
     /// <summary>Logs which methods Harmony says it has patched.</summary>
@@ -121,6 +122,6 @@ public static class PatchDiagnostics
         if (!Enabled)
             return;
         foreach (MethodBase m in harmony.GetPatchedMethods())
-            Melon<Core>.Logger.Msg($"[diag] Harmony reports patched: {m.DeclaringType?.Name}.{m.Name}");
+            ModLog.Debug($"[diag] Harmony reports patched: {m.DeclaringType?.Name}.{m.Name}");
     }
 }
