@@ -3,6 +3,8 @@ using MelonLoader;
 using BetterSpecialCustomers.QuestUtils.GenericUtils;
 
 
+
+
 #if MONO
 using ScheduleOne.DevUtilities;
 using ScheduleOne.Dialogue;
@@ -16,7 +18,7 @@ using Il2CppScheduleOne.SpecialCustomers;
 using Il2CppScheduleOne.NPCs;
 #endif
 
-namespace BetterSpecialCustomers.Patches
+namespace BetterSpecialCustomers.Patches.DialoguePatches
 {
     // Adds one group leader's job options to the leader's dialogue menu: "ask for a job" and "report back".
     // A leader can have a second job (AltJob); one of the two is picked per visit.

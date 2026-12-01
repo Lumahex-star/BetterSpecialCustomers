@@ -4,6 +4,9 @@ using MelonLoader;
 using BetterSpecialCustomers.Diagnostics;
 using BetterSpecialCustomers.Relationships;
 using BetterSpecialCustomers.QuestUtils.GenericUtils;
+using BetterSpecialCustomers.Patches.BuyLimitPatches;
+
+
 
 #if MONO
 using ScheduleOne.SpecialCustomers;
@@ -11,7 +14,7 @@ using ScheduleOne.SpecialCustomers;
 using Il2CppScheduleOne.SpecialCustomers;
 #endif
 
-namespace BetterSpecialCustomers.Patches;
+namespace BetterSpecialCustomers.Patches.RelationshipPatches;
 
 // These two patches tell GroupRelationships when a visit starts and ends.
 //

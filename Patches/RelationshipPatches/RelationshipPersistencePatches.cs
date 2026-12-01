@@ -4,13 +4,14 @@ using HarmonyLib;
 using BetterSpecialCustomers.Diagnostics;
 using BetterSpecialCustomers.Relationships;
 using MelonLoader;
+
 #if MONO
 using ScheduleOne.SpecialCustomers;
 #elif IL2CPP
 using Il2CppScheduleOne.SpecialCustomers;
 #endif
 
-namespace BetterSpecialCustomers.Patches;
+namespace BetterSpecialCustomers.Patches.RelationshipPatches;
 
 // Saving: SpecialCustomerManager.GetSaveString() returns the JSON the game writes to SpecialCustomers.json.
 // We add our relationship values to that same JSON object.

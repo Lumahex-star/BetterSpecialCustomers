@@ -4,6 +4,7 @@ using BetterSpecialCustomers.Relationships;
 using MelonLoader;
 using UnityEngine;
 
+
 #if MONO
 using FishNet;
 using ScheduleOne.DevUtilities;
@@ -21,7 +22,7 @@ using Il2CppScheduleOne.PlayerScripts;
 using Il2CppScheduleOne.SpecialCustomers;
 #endif
 
-namespace BetterSpecialCustomers.Patches
+namespace BetterSpecialCustomers.Patches.RelationshipPatches
 {
     [HarmonyPatch(typeof(SpecialCustomer), nameof(SpecialCustomer.SetGroupMates))]
     internal class RelationshipLossPatch

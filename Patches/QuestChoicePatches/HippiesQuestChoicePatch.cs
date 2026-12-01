@@ -1,6 +1,9 @@
 using HarmonyLib;
 using BetterSpecialCustomers.QuestUtils.GenericUtils; // JobLines
 using BetterSpecialCustomers.Quests.Hippies;
+using BetterSpecialCustomers.Patches.DialoguePatches;
+
+
 
 #if MONO
 using ScheduleOne.NPCs;
@@ -8,7 +11,7 @@ using ScheduleOne.NPCs;
 using Il2CppScheduleOne.NPCs;
 #endif
 
-namespace BetterSpecialCustomers.Patches
+namespace BetterSpecialCustomers.Patches.QuestChoicePatches
 {
     // Krystal Bird's quest dialogue (see JobDialogue).
     [HarmonyPatch(typeof(SpecialCustomerLeader), nameof(SpecialCustomerLeader.SetCustomerData))]

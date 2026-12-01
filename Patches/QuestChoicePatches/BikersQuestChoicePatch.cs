@@ -1,6 +1,9 @@
 using HarmonyLib;
 using BetterSpecialCustomers.QuestUtils.GenericUtils; // JobLines
 using BetterSpecialCustomers.Quests.Bikers;
+using BetterSpecialCustomers.Patches.DialoguePatches;
+
+
 
 
 #if MONO
@@ -9,7 +12,7 @@ using ScheduleOne.NPCs;
 using Il2CppScheduleOne.NPCs;
 #endif
 
-namespace BetterSpecialCustomers.Patches
+namespace BetterSpecialCustomers.Patches.QuestChoicePatches
 {
     // Diesel Rodd's quest dialogue (see JobDialogue). He has two jobs: Loose Lips and Club Brawl.
     [HarmonyPatch(typeof(SpecialCustomerLeader), nameof(SpecialCustomerLeader.SetCustomerData))]

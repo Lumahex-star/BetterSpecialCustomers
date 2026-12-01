@@ -3,6 +3,7 @@ using System.Diagnostics;
 using HarmonyLib;
 using BetterSpecialCustomers.Diagnostics;
 using MelonLoader;
+
 #if MONO
 using ScheduleOne.Levelling;
 using ScheduleOne.SpecialCustomers;
@@ -11,7 +12,7 @@ using Il2CppScheduleOne.Levelling;
 using Il2CppScheduleOne.SpecialCustomers;
 #endif
 
-namespace BetterSpecialCustomers.Patches;
+namespace BetterSpecialCustomers.Patches.BuyLimitPatches;
 
 // The game computes min(base + perRank * rank, 120) with base = 20 and perRank = 10, so Kingpin (rank 10)
 // lands exactly on 120 and raising only the cap changes nothing. Instead, replace the curve with a straight

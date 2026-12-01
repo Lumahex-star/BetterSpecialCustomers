@@ -7,6 +7,7 @@ using BetterSpecialCustomers.Quests.Bikers;
 using BetterSpecialCustomers.QuestUtils.BikerUtils;
 
 
+
 #if MONO
 using FishNet;
 using ScheduleOne.AvatarFramework.Emotions;
@@ -21,7 +22,7 @@ using Il2CppScheduleOne.PlayerScripts;
 using GameNPC = Il2CppScheduleOne.NPCs.NPC;
 #endif
 
-namespace BetterSpecialCustomers.Patches
+namespace BetterSpecialCustomers.Patches.MiscPatches
 {
     // When an ordinary townsperson is hit, the game's civilian reactions make them cower, panic or run away. Our
     // quest fighters (the bikers' informant and the Club Brawl rivals) are tough guys, so for them we skip those

@@ -1,5 +1,6 @@
 using System;
 using UnityEngine.Events;
+
 #if MONO
 using ScheduleOne.Dialogue;
 #elif IL2CPP
@@ -7,7 +8,7 @@ using Il2CppInterop.Runtime;
 using Il2CppScheduleOne.Dialogue;
 #endif
 
-namespace BetterSpecialCustomers.Patches
+namespace BetterSpecialCustomers.Patches.DialoguePatches
 {
     internal static class DialogueChoiceUtil
     {
