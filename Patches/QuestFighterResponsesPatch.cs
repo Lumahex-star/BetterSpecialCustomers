@@ -55,7 +55,8 @@ namespace BetterSpecialCustomers.Patches
         {
             try
             {
-                var npc = __instance.npc;
+                // The NPC these reactions belong to. (NPCResponses.npc is protected in the Mono build, so we ask Unity.)
+                var npc = __instance.GetComponentInParent<GameNPC>();
                 if (npc == null || !IsQuestFighter(npc.ID)) return true; // an ordinary NPC: react as normal
 
                 if (InstanceFinder.IsServer && perpetrator != null) // fights are run by the host
