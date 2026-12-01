@@ -70,11 +70,11 @@ namespace BetterSpecialCustomers.QuestUtils.BikerUtils
                 responses.OnPickpocketFailed += OnProvoked;
 #elif IL2CPP
                 // See RelationshipLossPatch.AddHandler for why IL2CPP needs this instead of "+=".
-                responses.OnNonLethallyAttackedByPlayer = Patches.RelationshipLossPatch.AddHandler(responses.OnNonLethallyAttackedByPlayer, OnProvoked);
-                responses.OnRepeatedlyNonLethallyAttackedByPlayer = Patches.RelationshipLossPatch.AddHandler(responses.OnRepeatedlyNonLethallyAttackedByPlayer, OnProvoked);
-                responses.OnLethallyAttackedByPlayer = Patches.RelationshipLossPatch.AddHandler(responses.OnLethallyAttackedByPlayer, OnProvoked);
-                responses.OnAimedAtByPlayer = Patches.RelationshipLossPatch.AddHandler(responses.OnAimedAtByPlayer, OnProvoked);
-                responses.OnPickpocketFailed = Patches.RelationshipLossPatch.AddHandler(responses.OnPickpocketFailed, OnProvoked);
+                responses.OnNonLethallyAttackedByPlayer = Patches.RelationshipPatches.RelationshipLossPatch.AddHandler(responses.OnNonLethallyAttackedByPlayer, OnProvoked);
+                responses.OnRepeatedlyNonLethallyAttackedByPlayer = Patches.RelationshipPatches.RelationshipLossPatch.AddHandler(responses.OnRepeatedlyNonLethallyAttackedByPlayer, OnProvoked);
+                responses.OnLethallyAttackedByPlayer = Patches.RelationshipPatches.RelationshipLossPatch.AddHandler(responses.OnLethallyAttackedByPlayer, OnProvoked);
+                responses.OnAimedAtByPlayer = Patches.RelationshipPatches.RelationshipLossPatch.AddHandler(responses.OnAimedAtByPlayer, OnProvoked);
+                responses.OnPickpocketFailed = Patches.RelationshipPatches.RelationshipLossPatch.AddHandler(responses.OnPickpocketFailed, OnProvoked);
 #endif
                 Melon<Core>.Logger.Msg("[quest] the informant will fight back when provoked");
             }
