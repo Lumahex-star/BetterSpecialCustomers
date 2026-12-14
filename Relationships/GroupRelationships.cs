@@ -81,7 +81,7 @@ public static class GroupRelationships
     /// <summary>The relationship that is currently affecting the buy quantity.</summary>
     public static float GetApplied(string groupId) => GetState(groupId).Applied;
 
-    public static ERelationshipCategory GetCategory(float value) => RelationshipCategory.GetCategory(value);
+    public static ERelationshipCategory GetCategory(float value) => RelationshipCategoryExtensions.GetCategory(value); // was RelationshipCategory before game 0.4.8
 
     public static float GetMultiplier(string groupId)
     {
