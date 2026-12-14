@@ -61,9 +61,9 @@ Your mod manager's config editor (r2modman, Gale, Thunderstore Mod Manager) show
 
 ## Requirements
 
-- Schedule I
+- Schedule I **0.4.8 or later** (on an older game version, use version 1.1.0 of this mod)
 - [MelonLoader](https://melonwiki.xyz/)
-- [S1API](https://github.com/ifBars/S1API) **3.2.1 or later** (used by the quests). Older versions don't support Krystal's Cosmic Caps.
+- [S1API](https://github.com/ifBars/S1API) **3.3.0 or later** (used by the quests), the first S1API version for game 0.4.8. Use 3.3.0-beta.1 until the stable release is out.
 
 ## Installation
 
@@ -73,6 +73,8 @@ Your mod manager's config editor (r2modman, Gale, Thunderstore Mod Manager) show
    - `BetterSpecialCustomers_Mono.dll` for the Mono version
    - `BetterSpecialCustomers_IL2Cpp.dll` for the IL2CPP version
 4. Start the game.
+
+**Updating from 1.1.0:** update the game to 0.4.8 and S1API to 3.3.0 (or 3.3.0-beta.1), then replace the `.dll`. Saves, relationships and jobs in progress carry over.
 
 **Updating from 1.0.0:** replace the `.dll` and update S1API. Your relationships carry over. If you saved in the middle of Krystal's job, the old package in the drop becomes a brick of Cosmic Caps, so pick it up again.
 

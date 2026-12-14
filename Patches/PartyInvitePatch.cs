@@ -74,7 +74,7 @@ namespace BetterSpecialCustomers.Patches
         {
             bool accepted = PartyTask.Invite(npc.ID);
             string[] lines = accepted ? YesLines : NoLines;
-            npc.DialogueHandler.ShowWorldspaceDialogue(lines[UnityEngine.Random.Range(0, lines.Length)], 5f);
+            WorldspaceText.Show(npc.DialogueHandler, lines[UnityEngine.Random.Range(0, lines.Length)], 5f);
         }
     }
 }
