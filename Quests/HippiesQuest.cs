@@ -157,8 +157,8 @@ namespace BetterSpecialCustomers.Quests
 
             run.FromGuid = from.GUID.ToString();
             run.ToGuid = to.GUID.ToString();
-            run.FromName = from.DeadDropName;
-            run.ToName = to.DeadDropName;
+            run.FromName = from.Name; // localized since game 0.4.8 (was DeadDropName)
+            run.ToName = to.Name;
             run.Package = PackageItemId;
             run.Placed = true;
             run.PickedUp = false;

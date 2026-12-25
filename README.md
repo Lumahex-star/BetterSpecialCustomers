@@ -89,9 +89,9 @@ Krystal's shrooms (price, addictiveness, colours, the Cosmic slowdown) and the h
 
 ## Requirements
 
-- Schedule I
+- Schedule I **0.4.8 or later** (for older game versions, use version 1.1.0 of this mod)
 - MelonLoader
-- [S1API](https://github.com/ifBars/S1API) **3.2.1 or later** (used by the quests). Krystal's shrooms need its custom product and custom effect support.
+- [S1API](https://github.com/ifBars/S1API) **3.3.0 or later** (used by the quests). That is the first S1API version for game 0.4.8; use 3.3.0-beta.1 until the stable release is out. Krystal's shrooms need its custom product and custom effect support.
 
 ## Installation
 
@@ -102,6 +102,10 @@ Krystal's shrooms (price, addictiveness, colours, the Cosmic slowdown) and the h
 3. Start the game.
 
 > The Mono build has been tested. The IL2CPP build compiles from the same code but hasn't been tested yet.
+
+### Updating from 1.1.0
+
+Update the game to 0.4.8, update S1API to 3.3.0 (or 3.3.0-beta.1), then replace the `.dll`. Saves, relationships and jobs in progress carry over.
 
 ### Updating from 1.0.0
 

@@ -2,6 +2,14 @@
 
 Nexus Mods takes one plain-text line per change; paste the lines under a version as its changelog entries.
 
+## 1.1.1
+
+Changed: updated for Schedule I 0.4.8. Older game versions should keep using 1.1.0.
+Changed: now requires S1API 3.3.0 or later (3.3.0-beta.1 until the stable release).
+Fixed: group leaders' job lines and the Party Bus invite replies show again (0.4.8 changed how NPC speech bubbles work).
+Fixed: the bikers' informant and the auditor find their buildings again, in any game language.
+Changed: the hippies' job names its dead drops in your game language.
+
 ## 1.1.0
 
 New: Krystal's Cosmic Caps, an exclusive shroom product ($98 a unit, about $1,960 a brick) that can't be grown, cooked or mixed.

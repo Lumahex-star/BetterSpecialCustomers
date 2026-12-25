@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Reflection;
 using BetterSpecialCustomers.Relationships;
+using HarmonyLib;
 using MelonLoader;
 using S1API.Entities;               // NPC, NPCAppearance
 using S1API.Leveling;               // LevelManager
@@ -350,7 +351,7 @@ namespace BetterSpecialCustomers.Quests
             var all = UnityEngine.Object.FindObjectsOfType<GameBuilding>(true);
             Melon<Core>.Logger.Msg($"[quest] {all.Length} enterable buildings:");
             foreach (var b in all)
-                if (b != null) Melon<Core>.Logger.Msg($"[quest]   '{b.BuildingName}' (doors: {b.Doors.Length})");
+                if (b != null) Melon<Core>.Logger.Msg($"[quest]   '{BuildingKey(b)}' (shown as '{DisplayName(b)}', doors: {b.Doors.Length})");
         }
 
         public static bool IsInBuilding(string npcId)
@@ -362,8 +363,39 @@ namespace BetterSpecialCustomers.Quests
         private static GameBuilding FindBuilding(string name)
         {
             foreach (var b in UnityEngine.Object.FindObjectsOfType<GameBuilding>(true))
-                if (b != null && string.Equals(b.BuildingName, name, StringComparison.OrdinalIgnoreCase)) return b;
+            {
+                if (b == null) continue;
+                if (string.Equals(BuildingKey(b), name, StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(DisplayName(b), name, StringComparison.OrdinalIgnoreCase)) return b;
+            }
             return null;
+        }
+
+        // Game 0.4.8 replaced the public English BuildingName with a localized Name, and kept the old English value in
+        // the hidden _legacyName field ([FormerlySerializedAs("BuildingName")]). We look buildings up by that English
+        // name, so it works in every language; the localized name, then the object's name, are fallbacks.
+        // _legacyName is a protected field on Mono and a property in the IL2CPP wrappers, so look for either.
+        private static readonly FieldInfo LegacyNameField = AccessTools.Field(typeof(GameBuilding), "_legacyName");
+        private static readonly PropertyInfo LegacyNameProperty = LegacyNameField == null ? AccessTools.Property(typeof(GameBuilding), "_legacyName") : null;
+
+        private static string BuildingKey(GameBuilding building)
+        {
+            try
+            {
+                var legacy = (LegacyNameField != null ? LegacyNameField.GetValue(building) : LegacyNameProperty?.GetValue(building)) as string;
+                if (!string.IsNullOrWhiteSpace(legacy)) return legacy;
+            }
+            catch { /* fall through to the display name */ }
+
+            string display = DisplayName(building);
+            return !string.IsNullOrWhiteSpace(display) ? display : building.gameObject.name;
+        }
+
+        // The name shown in game, in the player's language. A building with a broken localized reference can throw here.
+        private static string DisplayName(GameBuilding building)
+        {
+            try { return building.Name ?? string.Empty; }
+            catch { return string.Empty; }
         }
 
         public static void EnterBuilding(string npcId, string buildingName)

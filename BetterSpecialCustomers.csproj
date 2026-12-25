@@ -5,8 +5,8 @@
 		<RootNamespace>BetterSpecialCustomers</RootNamespace> 
 		<LangVersion>default</LangVersion>
 		<IsPackable>false</IsPackable>
-		<AssemblyVersion>1.1.0.0</AssemblyVersion>
-		<FileVersion>1.1.0.0</FileVersion>
+		<AssemblyVersion>1.1.1.0</AssemblyVersion>
+		<FileVersion>1.1.1.0</FileVersion>
 		<NeutralLanguage>en-US</NeutralLanguage>
 		<LangVersion>latest</LangVersion>
 		<ImplicitUsings>enable</ImplicitUsings>
@@ -51,6 +51,9 @@
 		</Reference>
 		<Reference Include="Assembly-CSharp">
 			<HintPath>$(S1Dir)\Schedule I_Data\Managed\Assembly-CSharp.dll</HintPath>
+		</Reference>
+		<Reference Include="Unity.Localization">
+			<HintPath>$(S1Dir)\Schedule I_Data\Managed\Unity.Localization.dll</HintPath>
 		</Reference>
 		<Reference Include="ScheduleOne.Core">
 			<HintPath>$(S1Dir)\Schedule I_Data\Managed\ScheduleOne.Core.dll</HintPath>
@@ -672,6 +675,9 @@
 		<Reference Include="Unity.InputSystem">
 			<HintPath>$(S1Dir)\MelonLoader\Il2CppAssemblies\Unity.InputSystem.dll</HintPath>
 		</Reference>
+		<Reference Include="Unity.Localization">
+			<HintPath>$(S1Dir)\MelonLoader\Il2CppAssemblies\Unity.Localization.dll</HintPath>
+		</Reference>
 		<Reference Include="Unity.InputSystem.ForUI">
 			<HintPath>$(S1Dir)\MelonLoader\Il2CppAssemblies\Unity.InputSystem.ForUI.dll</HintPath>
 		</Reference>
@@ -965,6 +971,7 @@
 		<Compile Include="Patches\RelationshipLossPatch.cs" />
 		<Compile Include="Patches\RelationshipPersistencePatches.cs" />
 		<Compile Include="Patches\RelationshipVisitPatches.cs" />
+		<Compile Include="Patches\WorldspaceText.cs" />
 		<Compile Include="Quests\BikersQuest.cs" />
 		<Compile Include="Quests\BusinessmenQuest.cs" />
 		<Compile Include="Quests\HippiesQuest.cs" />

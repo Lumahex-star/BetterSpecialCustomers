@@ -51,12 +51,12 @@ namespace BetterSpecialCustomers.Patches
             if (_leader == null) return;
             var group = NetworkSingleton<SpecialCustomerManager>.Instance.CurrentGroupData;
             string line = Job.Ask(group?.GroupId, Lines);
-            if (line != null) _leader.DialogueHandler.ShowWorldspaceDialogue(line, AskSeconds);
+            if (line != null) WorldspaceText.Show(_leader.DialogueHandler, line, AskSeconds);
         }
 
         private void OnHandIn()
         {
-            if (_leader != null) _leader.DialogueHandler.ShowWorldspaceDialogue(Lines.HandInLine, HandInSeconds);
+            if (_leader != null) WorldspaceText.Show(_leader.DialogueHandler, Lines.HandInLine, HandInSeconds);
             Job.HandIn();
         }
     }
