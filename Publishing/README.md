@@ -6,6 +6,12 @@ Make the Special Customer groups worth your time. They buy far more, they rememb
 
 ---
 
+## New in 1.1.2
+
+- **Works with the latest Schedule I update.**
+- **Quest targets fixed:** the bikers' informant and the auditor go into hiding reliably and wear their full outfits again.
+- **IL2CPP fixes:** group leaders offer their jobs, sales raise relationships, and the higher buy limits survive loading a save while a group is in town.
+
 ## New in 1.1.0
 
 - **Krystal's Cosmic Caps:** the hippies' job now hands you a brick of an exclusive purple shroom. Deliver it, or keep it and face the hippies.
@@ -61,9 +67,9 @@ Your mod manager's config editor (r2modman, Gale, Thunderstore Mod Manager) show
 
 ## Requirements
 
-- Schedule I **0.4.8 or later** (on an older game version, use version 1.1.0 of this mod)
+- The latest version of Schedule I (on game version 0.4.8, use version 1.1.1 of this mod; on older ones, use 1.1.0)
 - [MelonLoader](https://melonwiki.xyz/)
-- [S1API](https://github.com/ifBars/S1API) **3.3.0 or later** (used by the quests), the first S1API version for game 0.4.8. Use 3.3.0-beta.1 until the stable release is out.
+- [S1API](https://github.com/ifBars/S1API) **3.3.0 or later** (used by the quests)
 
 ## Installation
 
@@ -74,7 +80,7 @@ Your mod manager's config editor (r2modman, Gale, Thunderstore Mod Manager) show
    - `BetterSpecialCustomers_IL2Cpp.dll` for the IL2CPP version
 4. Start the game.
 
-**Updating from 1.1.0:** update the game to 0.4.8 and S1API to 3.3.0 (or 3.3.0-beta.1), then replace the `.dll`. Saves, relationships and jobs in progress carry over.
+**Updating from 1.1.0 or 1.1.1:** update the game and S1API (3.3.0 or later), then replace the `.dll`. Saves, relationships and jobs in progress carry over.
 
 **Updating from 1.0.0:** replace the `.dll` and update S1API. Your relationships carry over. If you saved in the middle of Krystal's job, the old package in the drop becomes a brick of Cosmic Caps, so pick it up again.
 

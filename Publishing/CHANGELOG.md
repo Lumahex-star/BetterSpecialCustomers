@@ -2,6 +2,15 @@
 
 Nexus Mods takes one plain-text line per change; paste the lines under a version as its changelog entries.
 
+## 1.1.2
+
+Changed: updated for the latest Schedule I update. On game version 0.4.8, keep using 1.1.1.
+Fixed: the bikers' informant and the auditor could fail to go into hiding or show up for their jobs.
+Fixed: the bikers' informant and the auditor wear their full outfits again.
+Fixed (IL2CPP): group leaders offer their jobs again.
+Fixed (IL2CPP): selling to a group raises your relationship with them again.
+Fixed (IL2CPP): the higher buy limits no longer go back to normal when you load a save while a group is in town.
+
 ## 1.1.1
 
 Changed: updated for Schedule I 0.4.8. Older game versions should keep using 1.1.0.

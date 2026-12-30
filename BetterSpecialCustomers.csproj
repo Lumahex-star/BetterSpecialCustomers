@@ -5,8 +5,8 @@
 		<RootNamespace>BetterSpecialCustomers</RootNamespace> 
 		<LangVersion>default</LangVersion>
 		<IsPackable>false</IsPackable>
-		<AssemblyVersion>1.1.1.0</AssemblyVersion>
-		<FileVersion>1.1.1.0</FileVersion>
+		<AssemblyVersion>1.1.2.0</AssemblyVersion>
+		<FileVersion>1.1.2.0</FileVersion>
 		<NeutralLanguage>en-US</NeutralLanguage>
 		<LangVersion>latest</LangVersion>
 		<ImplicitUsings>enable</ImplicitUsings>
@@ -963,6 +963,7 @@
 		<Compile Include="Patches\DialogueChoiceUtil.cs" />
 		<Compile Include="Patches\HippiesQuestChoicePatch.cs" />
 		<Compile Include="Patches\JobDialogue.cs" />
+		<Compile Include="Patches\LeaderDialoguePatch.cs" />
 		<Compile Include="Patches\PartyBusQuestChoicePatch.cs" />
 		<Compile Include="Patches\PartyInvitePatch.cs" />
 		<Compile Include="Patches\MaxBuyLimitPatch.cs" />

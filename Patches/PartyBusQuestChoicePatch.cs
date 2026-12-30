@@ -1,4 +1,3 @@
-using HarmonyLib;
 using BetterSpecialCustomers.Quests;
 #if MONO
 using ScheduleOne.NPCs;
@@ -8,9 +7,8 @@ using Il2CppScheduleOne.NPCs;
 
 namespace BetterSpecialCustomers.Patches
 {
-    // Chad Chaddington's quest dialogue (see JobDialogue).
-    [HarmonyPatch(typeof(SpecialCustomerLeader), nameof(SpecialCustomerLeader.SetCustomerData))]
-    internal class PartyBusQuestChoicePatch
+    // Chad Chaddington's quest dialogue (see JobDialogue). LeaderDialoguePatch registers it.
+    internal static class PartyBusQuestChoicePatch
     {
         private static readonly JobDialogue Dialogue = new JobDialogue
         {
@@ -34,6 +32,6 @@ namespace BetterSpecialCustomers.Patches
             },
         };
 
-        public static void Postfix(SpecialCustomerLeader __instance) => Dialogue.Register(__instance);
+        public static void Register(SpecialCustomerLeader leader) => Dialogue.Register(leader);
     }
 }

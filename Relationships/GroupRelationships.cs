@@ -94,7 +94,7 @@ public static class GroupRelationships
     /// <summary>
     /// A group is arriving. If this really is a new visit, snapshot Current into Applied and re-arm the
     /// once-per-visit gain. If we are already inside a visit (the save was loaded mid-visit and the game
-    /// re-ran its arrival code), do nothing.
+    /// activated the group again), do nothing.
     /// </summary>
     public static void BeginVisit(string groupId)
     {

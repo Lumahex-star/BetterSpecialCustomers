@@ -4,9 +4,12 @@ using System.Linq;
 using System.Reflection;
 using HarmonyLib;
 using MelonLoader;
+using BetterSpecialCustomers.Patches;
 #if MONO
+using ScheduleOne.NPCs;
 using ScheduleOne.SpecialCustomers;
 #elif IL2CPP
+using Il2CppScheduleOne.NPCs;
 using Il2CppScheduleOne.SpecialCustomers;
 #endif
 
@@ -80,15 +83,15 @@ public static class PatchDiagnostics
         Melon<Core>.Logger.Msg($"[diag] Build: {flavor}. Harmony {typeof(HarmonyLib.Harmony).Assembly.GetName().Version}");
 
         ProbeMethod(typeof(SpecialCustomerData), "GetBuyQuantityForPlayerRank");
-        ProbeMethod(typeof(SpecialCustomerManager), "DealCompleted_Client");
+        ProbeMembers(typeof(SpecialCustomerManager), RelationshipGainPatch.TargetPrefix);
         ProbeMethod(typeof(SpecialCustomerManager), "GetSaveString");
-        ProbeMethod(typeof(SpecialCustomerManager), "RunArrivalPhase");
+        ProbeMethod(typeof(SpecialCustomerManager), "ActivateGroup");
         ProbeMethod(typeof(SpecialCustomerManager), "RemoveCustomerGroup");
         ProbeMethod(typeof(SpecialCustomerLoader), "Load");
+        ProbeMethod(typeof(SpecialCustomer), "SetGroupMates");
 
         // These private members are read/written by our code. On Mono they are fields; in the IL2CPP wrappers
         // they may be properties, or have a different name.
-        ProbeMembers(typeof(SpecialCustomerManager), "currentData");
         ProbeMembers(typeof(SpecialCustomerData), "baseBuyQuantity");
         ProbeMembers(typeof(SpecialCustomerData), "additionalBuyQuantityPerRank");
         ProbeMembers(typeof(SpecialCustomerData), "maxBuyQuantity");

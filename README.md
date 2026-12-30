@@ -2,7 +2,13 @@
 
 A [MelonLoader](https://melonwiki.xyz/) mod for **Schedule I** that makes the Special Customer groups (hippies, businessmen, party bus, and the rest) more rewarding to deal with: they can buy much more from you, and each group remembers how well you've treated them.
 
-**Current version: 1.1.0**
+**Current version: 1.1.2**
+
+### What's new in 1.1.2
+
+- **Works with the latest Schedule I update.**
+- **Quest targets fixed.** The bikers' informant and the auditor go into hiding reliably and wear their full outfits again.
+- **IL2CPP fixes.** Group leaders offer their jobs, sales raise relationships, and the higher buy limits survive loading a save while a group is in town.
 
 ### What's new in 1.1.0
 
@@ -89,9 +95,9 @@ Krystal's shrooms (price, addictiveness, colours, the Cosmic slowdown) and the h
 
 ## Requirements
 
-- Schedule I **0.4.8 or later** (for older game versions, use version 1.1.0 of this mod)
+- The latest version of Schedule I (for game version 0.4.8, use version 1.1.1 of this mod; for older ones, use 1.1.0)
 - MelonLoader
-- [S1API](https://github.com/ifBars/S1API) **3.3.0 or later** (used by the quests). That is the first S1API version for game 0.4.8; use 3.3.0-beta.1 until the stable release is out. Krystal's shrooms need its custom product and custom effect support.
+- [S1API](https://github.com/ifBars/S1API) **3.3.0 or later** (used by the quests). Krystal's shrooms need its custom product and custom effect support.
 
 ## Installation
 
@@ -103,9 +109,9 @@ Krystal's shrooms (price, addictiveness, colours, the Cosmic slowdown) and the h
 
 > The Mono build has been tested. The IL2CPP build compiles from the same code but hasn't been tested yet.
 
-### Updating from 1.1.0
+### Updating from 1.1.0 or 1.1.1
 
-Update the game to 0.4.8, update S1API to 3.3.0 (or 3.3.0-beta.1), then replace the `.dll`. Saves, relationships and jobs in progress carry over.
+Update the game, update S1API to 3.3.0 or later, then replace the `.dll`. Saves, relationships and jobs in progress carry over.
 
 ### Updating from 1.0.0
 

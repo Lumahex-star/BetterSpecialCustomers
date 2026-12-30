@@ -1,6 +1,4 @@
-using System.Reflection;
 using HarmonyLib;
-using MelonLoader;
 using BetterSpecialCustomers.Diagnostics;
 using BetterSpecialCustomers.Relationships;
 #if MONO
@@ -16,38 +14,18 @@ namespace BetterSpecialCustomers.Patches;
 // Both target PRIVATE methods of SpecialCustomerManager, so they name the method with a string
 // (nameof() can't see private members).
 
-// To find out WHICH group is arriving we read the manager's private "_currentData" (it holds the GroupId).
-// Earlier this used Harmony's "____currentData" parameter injection, which only works when _currentData is a
-// real FIELD. In the IL2CPP build the game's classes are wrapper classes where a private field may be exposed
-// as a PROPERTY (or not at all), so we look for either a field or a property by name, using reflection.
+// ActivateGroup(groupId) puts a group in town. The game calls it when a group arrives (from RunArrivalPhase) and also
+// when a save is loaded in the middle of a visit, where RunArrivalPhase is skipped. It works out the buy limit,
+// so everything the limit depends on has to be ready before it runs, which is why this is a prefix.
 //
-// Caution: the game also calls RunArrivalPhase when a save is loaded in the middle of a visit. That is why
-// GroupRelationships.BeginVisit remembers (and saves) whether the group is already in town.
-[HarmonyPatch(typeof(SpecialCustomerManager), "RunArrivalPhase")]
+// Because it also runs on loading, GroupRelationships.BeginVisit remembers (and saves) whether the group is already in
+// town. RelationshipLoadPatch has read those saved values by then: it runs before the game loads its own data.
+[HarmonyPatch(typeof(SpecialCustomerManager), "ActivateGroup")]
 public class RelationshipArrivalPatch
 {
-    private static readonly FieldInfo CurrentDataField = AccessTools.Field(typeof(SpecialCustomerManager), "_currentData");
-    private static readonly PropertyInfo CurrentDataProperty = AccessTools.Property(typeof(SpecialCustomerManager), "_currentData");
-    private static bool _reportedMissing;
-
-    private static string GetArrivingGroupId(SpecialCustomerManager manager)
+    public static void Prefix(SpecialCustomerManager __instance, string groupId)
     {
-        object data = CurrentDataField != null
-            ? CurrentDataField.GetValue(manager)
-            : CurrentDataProperty?.GetValue(manager);
-
-        if (data == null && CurrentDataField == null && CurrentDataProperty == null && !_reportedMissing)
-        {
-            _reportedMissing = true;
-            Melon<Core>.Logger.Error("RelationshipArrivalPatch: can't find SpecialCustomerManager._currentData as a field or property; visits will NOT be tracked. See the [diag] Probe lines.");
-        }
-        return (data as SpecialCustomerSaveData)?.GroupId;
-    }
-
-    public static void Prefix(SpecialCustomerManager __instance)
-    {
-        PatchDiagnostics.Hit("RelationshipArrivalPatch (group arriving)");
-        string groupId = GetArrivingGroupId(__instance);
+        PatchDiagnostics.Hit("RelationshipArrivalPatch (group active)");
         if (string.IsNullOrEmpty(groupId))
             return;
 

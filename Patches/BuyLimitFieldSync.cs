@@ -32,7 +32,7 @@ namespace BetterSpecialCustomers.Patches;
 /// (xp = units sold / base x 40), which stays roughly balanced: selling x1.1 more units against a x1.1 larger base
 /// gives about the same XP for a full sale.
 ///
-/// When it runs: at the start of every group arrival (including when a save is loaded mid-visit), right after
+/// When it runs: whenever a group becomes active (on arrival, and when a save is loaded mid-visit), right after
 /// the relationship has been snapshotted. Because the relationship only changes at arrival, the numbers stay
 /// correct for the whole visit - the daily refill and the arrival popup both read the same values.
 ///
@@ -44,7 +44,7 @@ internal static class BuyLimitFieldSync
 {
 #if IL2CPP
     // In the IL2CPP wrappers a private C# field shows up as a PROPERTY with the same name (the probe confirmed
-    // this for _currentData). We look for either a field or a property so this also works if that changes.
+    // this). We look for either a field or a property so this also works if that changes.
     private sealed class IntMember
     {
         private readonly FieldInfo _field;

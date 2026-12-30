@@ -1,4 +1,3 @@
-using HarmonyLib;
 using BetterSpecialCustomers.Quests;
 #if MONO
 using ScheduleOne.NPCs;
@@ -8,9 +7,8 @@ using Il2CppScheduleOne.NPCs;
 
 namespace BetterSpecialCustomers.Patches
 {
-    // Krystal Bird's quest dialogue (see JobDialogue).
-    [HarmonyPatch(typeof(SpecialCustomerLeader), nameof(SpecialCustomerLeader.SetCustomerData))]
-    internal class HippiesQuestChoicePatch
+    // Krystal Bird's quest dialogue (see JobDialogue). LeaderDialoguePatch registers it.
+    internal static class HippiesQuestChoicePatch
     {
         private static readonly JobDialogue Dialogue = new JobDialogue
         {
@@ -35,6 +33,6 @@ namespace BetterSpecialCustomers.Patches
             },
         };
 
-        public static void Postfix(SpecialCustomerLeader __instance) => Dialogue.Register(__instance);
+        public static void Register(SpecialCustomerLeader leader) => Dialogue.Register(leader);
     }
 }
